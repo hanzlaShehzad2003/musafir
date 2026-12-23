@@ -1,45 +1,26 @@
 // Shared trips. Each trip is one Redis hash, so every vote, expense and person is written on its own.
-// Works with the Upstash Redis integration from the Vercel Marketplace (either set of variable names).
-const env = () => ({
-  url: process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL,
-  token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
-})
+import { json, ready, redis, toObject } from './_db.js'
+
 const ID = /^[a-z0-9]{20}$/
 const FIELD = /^(meta|chosen|req|[mvxpk]:[a-z0-9]{1,24}|o:[a-z-]{1,60})$/
 const KEEP = 60 * 60 * 24 * 180
-const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } })
-
-async function redis(commands) {
-  const { url, token } = env()
-  const r = await fetch(url + '/pipeline', {
-    method: 'POST',
-    headers: { authorization: 'Bearer ' + token },
-    body: JSON.stringify(commands),
-  })
-  if (!r.ok) throw new Error('redis ' + r.status)
-  return (await r.json()).map((x) => {
-    if (x.error) throw new Error(x.error)
-    return x.result
-  })
-}
 
 export async function GET(request) {
-  if (!env().url) return json({ error: 'Group sync is not set up' }, 501)
+  if (!ready()) return json({ error: 'Group sync is not set up' }, 501)
   const id = new URL(request.url).searchParams.get('id') || ''
   if (!ID.test(id)) return json({ error: 'Bad trip code' }, 400)
   try {
     const [flat] = await redis([['HGETALL', 'trip:' + id]])
     if (!flat?.length) return json({ error: 'No such trip' }, 404)
-    const fields = {}
-    for (let i = 0; i < flat.length; i += 2) fields[flat[i]] = JSON.parse(flat[i + 1])
-    return json({ fields })
+    const fields = Object.entries(toObject(flat)).map(([k, v]) => [k, JSON.parse(v)])
+    return json({ fields: Object.fromEntries(fields) })
   } catch {
     return json({ error: 'Storage is unavailable' }, 503)
   }
 }
 
 export async function POST(request) {
-  if (!env().url) return json({ error: 'Group sync is not set up' }, 501)
+  if (!ready()) return json({ error: 'Group sync is not set up' }, 501)
   const text = await request.text()
   if (text.length > 60000) return json({ error: 'Too large' }, 413)
   let body

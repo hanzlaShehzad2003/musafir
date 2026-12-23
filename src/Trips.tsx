@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Check, Copy, Plus, Send, Share2, Trash2, WifiOff } from 'lucide-react'
+import { Check, Copy, MessageCircle, Plus, Send, Share2, Trash2, WifiOff } from 'lucide-react'
 import { loadDemo } from './demo'
 import { getAgency, getPkg } from './data'
 import {
@@ -17,7 +17,7 @@ import {
   type View,
 } from './logic'
 import { Plan, Spending } from './Plan'
-import { Scene } from './Scene'
+import { Cover } from './Photo'
 import { get, join, patch, peek, pull, removeTrip, share, uid, useStore, whoAmI } from './store'
 import { Avatar, Empty, go, Header, Sheet, Stepper, toast } from './ui'
 
@@ -31,6 +31,9 @@ const status = (v: View) =>
       : v.members.length < 2
         ? plural(v.options.length, 'option') + ' saved'
         : `${tally(v).cast} of ${v.members.length} voted`
+
+const tripDest = (v: ReturnType<typeof view>) =>
+  (getPkg(v.chosen) ?? getPkg(v.options[0]?.id))?.dest ?? 'hunza'
 
 export function Trips() {
   const { trips } = useStore()
@@ -64,7 +67,7 @@ export function Trips() {
             {list.map(({ t, v }) => (
               <li key={t.id}>
                 <a href={`#/trip/${t.id}/options`}>
-                  <Scene kind={(getPkg(v.chosen) ?? getPkg(v.options[0]?.id))?.dest ?? 'hunza'} />
+                  <Cover dest={tripDest(v)} sizes="500px" />
                   <div>
                     <strong>{v.meta.name}</strong>
                     <span>
@@ -136,6 +139,7 @@ export function TripPage({ id, tab }: { id: string; tab: string }) {
     <>
       <Header
         back="/trips"
+        photo={tripDest(v)}
         title={v.meta.name}
         sub={`${fmtDate(v.meta.start)} to ${fmtDate(v.meta.end)}, ${plural(v.request?.people ?? v.meta.people, 'person')}`}
       >
@@ -253,7 +257,7 @@ function Options({ t, v }: { t: Trip; v: View }) {
             <li key={o.id} className={v.chosen === o.id ? 'won' : ''}>
               <a href={'#/package/' + p.id} className="opt-top">
                 <span className="arch">
-                  <Scene kind={p.dest} />
+                  <Cover dest={p.dest} sizes="150px" />
                 </span>
                 <span>
                   <strong>{p.title}</strong>
@@ -357,7 +361,7 @@ function Booking({ t, v }: { t: Trip; v: View }) {
   const summary = (
     <>
       <div className="ticket">
-        <Scene kind={p.dest} />
+        <Cover dest={p.dest} sizes="500px" />
         <div>
           <h2>{p.title}</h2>
           <p className="soft">
@@ -818,8 +822,16 @@ function People({ t, v }: { t: Trip; v: View }) {
           <>
             <p>Anyone with this link can join, vote and add costs.</p>
             <p className="url">{link}</p>
-            <button className="btn" onClick={send}>
-              <Share2 size={19} /> Send invite link
+            <a
+              className="btn whatsapp"
+              href={`https://wa.me/?text=${encodeURIComponent(`Join “${v.meta.name}” on Musafir and vote for the trip: ${link}`)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle size={19} /> Send on WhatsApp
+            </a>
+            <button className="btn ghost" onClick={send}>
+              <Share2 size={19} /> Share another way
             </button>
             <button
               className="link"
@@ -937,7 +949,11 @@ export function Join({ id }: { id: string }) {
   }
   return (
     <>
-      <Header title={v.meta.name} sub={`${fmtDate(v.meta.start)} to ${fmtDate(v.meta.end)}`} />
+      <Header
+        photo={tripDest(v)}
+        title={v.meta.name}
+        sub={`${fmtDate(v.meta.start)} to ${fmtDate(v.meta.end)}`}
+      />
       <main className="page">
         <p className="lead">
           {v.members.map((m) => m.name).join(', ')} {v.members.length === 1 ? 'is' : 'are'} already on this

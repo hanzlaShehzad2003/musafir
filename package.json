@@ -1,23 +1,27 @@
 {
   "name": "musafir",
   "private": true,
-  "version": "1.0.0",
+  "version": "3.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/icons.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/icons.mjs && node scripts/catalog.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
+    "mapdata": "node scripts/map-data.mjs",
+    "photos": "node scripts/photos.mjs",
     "test": "vitest run"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "5.3.1",
     "@fontsource/lalezar": "5.3.1",
+    "leaflet": "1.9.4",
     "lucide-react": "1.96.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
+    "@types/leaflet": "1.9.23",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",

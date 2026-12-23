@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest'
-import { guides, project } from '../src/guide'
+import { existsSync } from 'node:fs'
+import photos from '../src/photos.json'
+import { guides, spread } from '../src/guide'
 import { destinations, itinerary, packages } from '../src/data'
 import {
   addDays,
@@ -115,15 +117,23 @@ test('every destination has a route, a weather stop and a packing list', () => {
     const g = guides[d.id]
     expect(g.stops[g.weather]).toBeDefined()
     expect(g.pack.length).toBeGreaterThan(4)
-    const pins = project(g.stops, 360, 230, 34)
-    pins.forEach((a, i) =>
-      pins.slice(i + 1).forEach((b) => expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(24)),
-    )
-    for (const q of project(g.stops, 360, 230, 34)) {
-      expect(q.x).toBeGreaterThanOrEqual(16)
-      expect(q.x).toBeLessThanOrEqual(344)
-      expect(q.y).toBeGreaterThanOrEqual(16)
-      expect(q.y).toBeLessThanOrEqual(214)
-    }
+  }
+})
+
+test('pins that would overlap on the map are moved apart', () => {
+  const pins = spread([
+    { x: 0, y: 0 },
+    { x: 5, y: 3 },
+    { x: 200, y: 90 },
+  ])
+  expect(Math.hypot(pins[0].x - pins[1].x, pins[0].y - pins[1].y)).toBeGreaterThan(24)
+  expect(pins[2]).toEqual({ x: 200, y: 90 })
+})
+test('every destination has photos with a credit, and the files are there', () => {
+  for (const d of destinations) expect(photos.filter((p) => p.dest === d.id).length, d.id).toBeGreaterThan(1)
+  for (const p of photos) {
+    expect(p.by && p.licence && p.file && p.caption).toBeTruthy()
+    for (const w of p.widths ?? [500, 1280])
+      expect(existsSync(`public/photos/${p.id}-${w}.jpg`), `${p.id}-${w}`).toBe(true)
   }
 })

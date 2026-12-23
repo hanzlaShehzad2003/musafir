@@ -3,6 +3,8 @@ import { addDays, applyPatch, iso, type Fields, type Meta, type Search, type Tri
 
 interface State {
   me: { id: string; name: string } | null
+  /** Set when logged in. `expired` means the server wants the password again. */
+  account: { email: string; expired?: boolean } | null
   search: Search
   trips: Record<string, Trip>
   compare: string[]
@@ -21,6 +23,7 @@ export const defaultSearch = (): Search => ({
 })
 const fresh = (): State => ({
   me: null,
+  account: null,
   search: defaultSearch(),
   trips: {},
   compare: [],
@@ -31,6 +34,13 @@ const fresh = (): State => ({
 function load(): State {
   try {
     const s = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}') } as State
+    // Saved data can be damaged or come from an older version. Keep what is usable.
+    s.search = { ...defaultSearch(), ...s.search }
+    s.trips = Object.fromEntries(
+      Object.entries(s.trips ?? {}).filter(([, t]) => t?.fields?.meta?.name && t.fields.meta.start),
+    )
+    s.compare ??= []
+    s.saved ??= []
     if (s.search.start < today())
       s.search = { ...s.search, start: defaultSearch().start, end: defaultSearch().end }
     return s
@@ -56,6 +66,7 @@ window.addEventListener('storage', (e) => {
   }
 })
 export const get = () => state
+export const onChange = (f: () => void) => void subs.add(f)
 export const useStore = () =>
   useSyncExternalStore(
     (f) => {

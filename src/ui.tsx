@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, Star, X, Minus, Plus } from 'lucide-react'
 
+import type { SceneKind } from './data'
+import { Cover } from './Photo'
 export const go = (path: string, replace = false) => {
   if (replace) location.replace('#' + path)
   else location.hash = path
@@ -45,15 +47,20 @@ export function Header({
   title,
   sub,
   back,
+  photo,
+  tall,
   children,
 }: {
   title: string
+  photo?: SceneKind
+  tall?: boolean
   sub?: ReactNode
   back?: string
   children?: ReactNode
 }) {
   return (
-    <header className="head">
+    <header className={'head' + (photo ? ' pic' : '') + (tall ? ' tall' : '')}>
+      {photo && <Cover dest={photo} sizes="(max-width: 480px) 160vw, 760px" eager />}
       <div className="head-in">
         <div className="head-row">
           {back && (

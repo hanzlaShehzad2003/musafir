@@ -1,0 +1,179 @@
+[
+  {
+    "id": "fairy-1",
+    "dest": "fairy",
+    "caption": "Nanga Parbat reflected at Fairy Meadows",
+    "by": "Tahsin Anwar Ali",
+    "licence": "CC BY-SA 3.0",
+    "file": "Nanga Parbat The Killer Mountain.jpg",
+    "widths": [500, 1280, 1920]
+  },
+  {
+    "id": "fairy-2",
+    "dest": "fairy",
+    "caption": "Sheep grazing below Nanga Parbat",
+    "by": "Zaki Khan89",
+    "licence": "CC BY-SA 4.0",
+    "file": "Nanga Parbat (Fairy Meadows).jpg"
+  },
+  {
+    "id": "hunza-1",
+    "dest": "hunza",
+    "caption": "Passu Cones, Upper Hunza",
+    "by": "Nature.pk",
+    "licence": "CC BY-SA 4.0",
+    "file": "Passu Cones پسو.jpg"
+  },
+  {
+    "id": "hunza-2",
+    "dest": "hunza",
+    "caption": "Attabad Lake from the Karakoram Highway",
+    "by": "Xeshan Ebrahim",
+    "licence": "CC BY-SA 4.0",
+    "file": "Attabad Lake view From Karakoram Highway pic 01.jpg"
+  },
+  {
+    "id": "hunza-3",
+    "dest": "hunza",
+    "caption": "Baltit Fort, Karimabad",
+    "by": "Fassifarooq",
+    "licence": "CC BY-SA 4.0",
+    "file": "Baltit Fort, Karimabad, Hunza, Gilgit Baltistan.jpg"
+  },
+  {
+    "id": "skardu-1",
+    "dest": "skardu",
+    "caption": "Sunset at Katpana Lake, Skardu",
+    "by": "Emraan05",
+    "licence": "CC BY-SA 4.0",
+    "file": "Sunset at Katpanah Lake Skardu.jpg"
+  },
+  {
+    "id": "skardu-2",
+    "dest": "skardu",
+    "caption": "Katpana, Skardu",
+    "by": "Muhammad Rizwan Shaikh",
+    "licence": "CC BY-SA 4.0",
+    "file": "Katpana Desert at Skardu, Gilgit-Baltistan in Pakistan-2015.jpg"
+  },
+  {
+    "id": "swat-1",
+    "dest": "swat",
+    "caption": "Boats on Mahodand Lake",
+    "by": "Shahzaib Damn Cruze",
+    "licence": "CC BY-SA 4.0",
+    "file": "Mahodand Lake is an alpine glacial lake fed by melting glaciers.jpg"
+  },
+  {
+    "id": "swat-2",
+    "dest": "swat",
+    "caption": "Mahodand Lake, Usho Valley",
+    "by": "Zakria Quraishi",
+    "licence": "CC BY-SA 4.0",
+    "file": "Mahodand Lake Upper Usho Valley Kalam Swat.jpg"
+  },
+  {
+    "id": "naran-1",
+    "dest": "naran",
+    "caption": "Lake Saiful Muluk, Naran",
+    "by": "Ali Razaq",
+    "licence": "CC BY-SA 4.0",
+    "file": "Lake Saiful Muluk, Naran, District Manshera, Pakistan.jpg"
+  },
+  {
+    "id": "naran-2",
+    "dest": "naran",
+    "caption": "A boat on Lake Saiful Muluk",
+    "by": "Kashif Ghazi",
+    "licence": "CC BY-SA 3.0",
+    "file": "Lake Saiful Muluk, Naran KPK.jpg"
+  },
+  {
+    "id": "neelum-1",
+    "dest": "neelum",
+    "caption": "Wooden houses at Arang Kel",
+    "by": "Fobak",
+    "licence": "CC BY-SA 4.0",
+    "file": "Arang Kel Neelum.jpg"
+  },
+  {
+    "id": "neelum-2",
+    "dest": "neelum",
+    "caption": "Sunflowers at Arang Kel",
+    "by": "Nadeem Riaz",
+    "licence": "CC BY-SA 4.0",
+    "file": "Arang Kel, Neelum Valley, Azad Jammu & Kashmir, Pakistan.jpg"
+  },
+  {
+    "id": "lahore-1",
+    "dest": "lahore",
+    "caption": "Badshahi Mosque, Lahore",
+    "by": "Zapata1000",
+    "licence": "CC BY-SA 4.0",
+    "file": "Badshahi mosque of Lahore, Pakistan.jpg"
+  },
+  {
+    "id": "lahore-2",
+    "dest": "lahore",
+    "caption": "Wazir Khan Mosque, Lahore",
+    "by": "Muhammad Umair Mirza",
+    "licence": "CC BY-SA 4.0",
+    "file": "Main Entrance of Wazir Khan Mosque with Minaret, Lahore.jpg"
+  },
+  {
+    "id": "coast-1",
+    "dest": "coast",
+    "caption": "Kund Malir Beach, Hingol National Park",
+    "by": "Furqanlw",
+    "licence": "CC BY-SA 4.0",
+    "file": "Kund Malir Beach, Hingol National Park, Balochistan.jpg"
+  },
+  {
+    "id": "coast-2",
+    "dest": "coast",
+    "caption": "Sunset at Kund Malir",
+    "by": "Shayan Ali Baig",
+    "licence": "CC BY-SA 4.0",
+    "file": "Sunset at Kund Malir Beach, Hingol National Park.jpg"
+  },
+  {
+    "id": "istanbul-1",
+    "dest": "istanbul",
+    "caption": "Blue Mosque courtyard at dusk",
+    "by": "Benh LIEU SONG",
+    "licence": "CC BY-SA 3.0",
+    "file": "Blue Mosque Courtyard Dusk Wikimedia Commons.jpg"
+  },
+  {
+    "id": "istanbul-2",
+    "dest": "istanbul",
+    "caption": "Blue Mosque, Istanbul",
+    "by": "kallerna",
+    "licence": "CC BY-SA 4.0",
+    "file": "Sultan Ahmed Mosque 2022 2.jpg"
+  },
+  {
+    "id": "istanbul-3",
+    "dest": "istanbul",
+    "caption": "Galata Tower, Istanbul",
+    "by": "Martin Falbisoner",
+    "licence": "CC BY-SA 4.0",
+    "file": "Galata Tower January 2015.JPG"
+  },
+  {
+    "id": "baku-1",
+    "dest": "baku",
+    "caption": "Flame Towers at night, Baku",
+    "by": "AlixSaz",
+    "licence": "CC BY-SA 4.0",
+    "file": "Panorama of night Baku, Azerbaijan IMG 9682.jpg"
+  },
+  {
+    "id": "baku-2",
+    "dest": "baku",
+    "caption": "Maiden Tower and the old city, Baku",
+    "by": "Diego Delso",
+    "licence": "CC BY-SA 4.0",
+    "file": "Baku, Azerbaiyán, 2016-09-26, DD 211.jpg"
+  }
+]

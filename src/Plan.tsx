@@ -5,7 +5,6 @@ import {
   CloudFog,
   CloudLightning,
   CloudRain,
-  ExternalLink,
   Plus,
   Printer,
   Snowflake,
@@ -13,7 +12,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { getAgency, getDest, getPkg, itinerary, type Package } from './data'
-import { fetchWeather, guides, mapsLink, project, sky, skyName, type Stop, type Weather } from './guide'
+import { fetchWeather, guides, sky, skyName, type Stop, type Weather } from './guide'
 import {
   addDays,
   balances,
@@ -29,6 +28,8 @@ import {
   type View,
 } from './logic'
 import { patch, uid } from './store'
+import { AddToCalendar, Emergency, Money } from './Extras'
+import { RouteMap } from './RouteMap'
 import { Avatar, Empty, Header, toast } from './ui'
 
 const icons = {
@@ -67,10 +68,19 @@ export function Plan({ t, v }: { t: Trip; v: View }) {
       )}
       <WeatherCard place={g.stops[g.weather]} start={v.meta.start} nights={p.nights} />
       <h2>The route</h2>
-      <RouteMap stops={g.stops} />
+      <RouteMap key={p.dest} dest={p.dest} />
       <h2>Day by day</h2>
       <Days p={p} start={v.meta.start} />
       <Packing t={t} v={v} p={p} />
+      <Money dest={p.dest} />
+      <Emergency dest={p.dest} />
+      <AddToCalendar
+        id={t.id}
+        name={v.meta.name}
+        start={v.meta.start}
+        nights={p.nights}
+        days={itinerary(p)}
+      />
       <a className="btn ghost gap" href={`#/sheet/${t.id}`}>
         <Printer size={19} /> Trip sheet to print or save
       </a>
@@ -112,46 +122,6 @@ const Days = ({ p, start }: { p: Package; start: string }) => (
     ))}
   </ol>
 )
-
-export function RouteMap({ stops }: { stops: Stop[] }) {
-  const pts = project(stops, 360, 230, 34)
-  return (
-    <figure className="map">
-      <svg viewBox="0 0 360 230" role="img" aria-label={'Route: ' + stops.map((x) => x.name).join(', then ')}>
-        <rect width="360" height="230" className="map-land" />
-        <path
-          d="M0 176L44 128L82 164L130 104L176 158L226 92L276 150L318 112L360 152V230H0Z"
-          className="map-hill"
-        />
-        <path d="M0 206C80 184 140 222 220 202S320 190 360 204V230H0Z" className="map-low" />
-        <polyline points={pts.map((q) => `${q.x},${q.y}`).join(' ')} className="map-road" />
-        <polyline points={pts.map((q) => `${q.x},${q.y}`).join(' ')} className="map-dash" />
-        {pts.map((q, i) => (
-          <g key={i}>
-            <circle cx={q.x} cy={q.y} r="12" className={i === pts.length - 1 ? 'map-end' : 'map-pin'} />
-            <text x={q.x} y={q.y + 4.5} textAnchor="middle">
-              {i + 1}
-            </text>
-          </g>
-        ))}
-      </svg>
-      <ol className="stops">
-        {stops.map((x, i) => (
-          <li key={x.name}>
-            <b>{i + 1}</b>
-            {x.name}
-          </li>
-        ))}
-      </ol>
-      <figcaption>
-        A sketch drawn from real coordinates.{' '}
-        <a href={mapsLink(stops)} target="_blank" rel="noreferrer">
-          Open in Google Maps <ExternalLink size={14} />
-        </a>
-      </figcaption>
-    </figure>
-  )
-}
 
 function WeatherCard({ place, start, nights }: { place: Stop; start: string; nights: number }) {
   const [w, setW] = useState<Weather | null>(null),

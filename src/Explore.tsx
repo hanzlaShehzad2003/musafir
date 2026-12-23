@@ -11,6 +11,7 @@ import {
   Scale,
   Search as SearchIcon,
   SlidersHorizontal,
+  Sparkles,
   Users,
   Utensils,
   X,
@@ -30,9 +31,9 @@ import {
   type Kind,
   type Sort,
 } from './logic'
-import { guides } from './guide'
-import { RouteMap } from './Plan'
-import { Scene } from './Scene'
+import { Money } from './Extras'
+import { RouteMap } from './RouteMap'
+import { Cover, Gallery } from './Photo'
 import { createTrip, get, patch, set, useStore, whoAmI } from './store'
 import { Empty, go, Header, Rating, Sheet, Stepper, toast } from './ui'
 
@@ -52,7 +53,7 @@ export function Explore() {
   const month = new Date().getMonth()
   const now = destinations.filter((d) => d.months.includes(month)),
     later = destinations.filter((d) => !d.months.includes(month))
-  const card = (d: (typeof destinations)[number]) => {
+  const card = (d: (typeof destinations)[number], big = false) => {
     const from = Math.min(...packages.filter((p) => p.dest === d.id).map((p) => p.price))
     return (
       <button
@@ -63,17 +64,18 @@ export function Explore() {
           go('/results')
         }}
       >
-        <span className="arch">
-          <Scene kind={d.id} />
+        <Cover dest={d.id} sizes={big ? '500px' : '320px'} />
+        <span>
+          <strong>{d.name}</strong>
+          {big && <span>{d.line}</span>}
+          <span>from {rs(from)}</span>
         </span>
-        <strong>{d.name}</strong>
-        <span>from {rs(from)}</span>
       </button>
     )
   }
   return (
     <>
-      <Header title={`Where to, ${me!.name}?`}>
+      <Header title={`Where to, ${me!.name}?`} photo={(now[0] ?? destinations[0]).id} tall>
         <form
           className="search"
           onSubmit={(e) => {
@@ -162,12 +164,20 @@ export function Explore() {
         </form>
       </Header>
       <main className="page">
+        <a className="asklink" href="#/ask">
+          <Sparkles size={24} />
+          <span>
+            <strong>Not sure where to go?</strong>
+            Tell Musafir your budget and mood
+          </span>
+          <ChevronRight size={20} />
+        </a>
         <h2>Good to visit this month</h2>
-        <div className="places">{now.map(card)}</div>
+        <div className="reel">{now.map((d) => card(d, true))}</div>
         {later.length > 0 && (
           <>
             <h2>Plan ahead for warmer months</h2>
-            <div className="places">{later.map(card)}</div>
+            <div className="places">{later.map((d) => card(d))}</div>
           </>
         )}
         <p className="note">
@@ -213,7 +223,7 @@ function DestPicker({ onClose }: { onClose: () => void }) {
         {hit.map((d) => (
           <button key={d.id} onClick={() => choose(d.id)}>
             <span className="thumb">
-              <Scene kind={d.id} />
+              <Cover dest={d.id} sizes="100px" />
             </span>
             <span>
               <strong>{d.name}</strong>
@@ -291,6 +301,7 @@ export function Results() {
     <>
       <Header
         back="/"
+        photo={getDest(q.dest)?.id ?? 'hunza'}
         title={getDest(q.dest)?.name ?? 'Anywhere'}
         sub={`${fmtDate(q.start)} to ${fmtDate(q.end)}, ${plural(q.people, 'person')}, up to ${rs(q.budget)} each`}
       />
@@ -343,7 +354,7 @@ export function Results() {
                 <li key={f.pkg.id}>
                   <a href={`#/package/${f.pkg.id}`}>
                     <span className="arch">
-                      <Scene kind={f.pkg.dest} />
+                      <Cover dest={f.pkg.dest} sizes="200px" />
                     </span>
                     <span className="r-main">
                       <strong>{f.pkg.title}</strong>
@@ -402,13 +413,16 @@ export function PackagePage({ id }: { id: string }) {
   const p = getPkg(id)
   if (!p)
     return (
-      <main className="page">
-        <Empty title="Package not found" text="It may have been renamed.">
-          <a className="btn" href="#/">
-            Explore trips
-          </a>
-        </Empty>
-      </main>
+      <>
+        <Header back="/results" title="Package not found" />
+        <main className="page">
+          <Empty title="Nothing here" text="This package may have been renamed.">
+            <a className="btn" href="#/">
+              Explore trips
+            </a>
+          </Empty>
+        </main>
+      </>
     )
   const d = getDest(p.dest)!,
     a = getAgency(p.agency),
@@ -417,7 +431,7 @@ export function PackagePage({ id }: { id: string }) {
   return (
     <>
       <div className="hero">
-        <Scene kind={p.dest} />
+        <Gallery dest={p.dest} />
         <button
           className="round"
           onClick={() => (history.length > 1 ? history.back() : go('/results'))}
@@ -478,7 +492,8 @@ export function PackagePage({ id }: { id: string }) {
           ))}
         </ol>
         <h2>The route</h2>
-        <RouteMap stops={guides[p.dest].stops} />
+        <RouteMap key={p.dest} dest={p.dest} />
+        <Money dest={p.dest} />
         <h2>What the price covers</h2>
         <ul className="covers">
           {p.includes.map((x) => (
@@ -552,7 +567,7 @@ function AddSheet({ p, onClose }: { p: Package; onClose: () => void }) {
             return (
               <button key={t.id} onClick={() => put(t.id)}>
                 <span className="thumb">
-                  <Scene kind={(getPkg(v.options[0]?.id) ?? p).dest} />
+                  <Cover dest={(getPkg(v.options[0]?.id) ?? p).dest} sizes="100px" />
                 </span>
                 <span>
                   <strong>{v.meta.name}</strong>
@@ -650,7 +665,7 @@ export function Compare() {
                   <th scope="col" key={p.id}>
                     <a href={'#/package/' + p.id}>
                       <span className="arch">
-                        <Scene kind={p.dest} />
+                        <Cover dest={p.dest} sizes="200px" />
                       </span>
                       {p.title}
                     </a>

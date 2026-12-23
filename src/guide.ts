@@ -163,22 +163,9 @@ export const mapsLink = (stops: Stop[]) => {
   return 'https://www.google.com/maps/dir/?' + q
 }
 
-/** Turns coordinates into points in a box, keeping the true shape of the route. */
-export function project(stops: Stop[], w: number, h: number, pad: number) {
-  const k = Math.cos((stops[0].lat * Math.PI) / 180)
-  const xs = stops.map((p) => p.lon * k),
-    ys = stops.map((p) => -p.lat)
-  const x0 = Math.min(...xs),
-    y0 = Math.min(...ys),
-    dx = Math.max(...xs) - x0,
-    dy = Math.max(...ys) - y0
-  const f = Math.min((w - pad * 2) / (dx || 1e-6), (h - pad * 2) / (dy || 1e-6))
-  const pts = stops.map((_, i) => ({
-    x: (w - dx * f) / 2 + (xs[i] - x0) * f,
-    y: (h - dy * f) / 2 + (ys[i] - y0) * f,
-  }))
-  // Nudge stops that are close together so their numbered pins do not overlap.
-  const gap = 28
+/** Nudges points that are close together so their numbered pins do not overlap. */
+export function spread(at: { x: number; y: number }[], gap = 28) {
+  const pts = at.map((p) => ({ ...p }))
   for (let round = 0; round < 60; round++)
     for (let i = 0; i < pts.length; i++)
       for (let j = i + 1; j < pts.length; j++) {
@@ -193,12 +180,39 @@ export function project(stops: Stop[], w: number, h: number, pad: number) {
         a.y -= uy * push
         b.x += ux * push
         b.y += uy * push
-        for (const q of [a, b]) {
-          q.x = Math.min(w - 16, Math.max(16, q.x))
-          q.y = Math.min(h - 16, Math.max(16, q.y))
-        }
       }
   return pts
+}
+
+/** Unpacks a road line saved in the "encoded polyline" format. */
+export function decode(line: string): [number, number][] {
+  const out: [number, number][] = []
+  let i = 0,
+    lat = 0,
+    lon = 0
+  const next = () => {
+    let n = 0,
+      shift = 0,
+      b
+    do {
+      b = line.charCodeAt(i++) - 63
+      n |= (b & 31) << shift
+      shift += 5
+    } while (b >= 32)
+    return n & 1 ? ~(n >> 1) : n >> 1
+  }
+  while (i < line.length) {
+    lat += next()
+    lon += next()
+    out.push([lat / 1e5, lon / 1e5])
+  }
+  return out
+}
+/** Long drives are rounded to 15 minutes, because road times are estimates. */
+export const driveTime = (min: number) => {
+  if (min < 60) return `${min} min`
+  const m = Math.round(min / 15) * 15
+  return `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`
 }
 
 export interface Day {
