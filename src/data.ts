@@ -1,0 +1,727 @@
+// Sample catalogue. The agencies, prices, ratings and reviews are invented for the project demo.
+export type SceneKind =
+  | 'hunza'
+  | 'skardu'
+  | 'swat'
+  | 'fairy'
+  | 'naran'
+  | 'lahore'
+  | 'coast'
+  | 'istanbul'
+  | 'baku'
+  | 'neelum'
+
+export interface Review {
+  by: string
+  stars: number
+  text: string
+}
+export interface Destination {
+  id: SceneKind
+  name: string
+  region: string
+  line: string
+  months: number[]
+  season: string
+  off: string
+  days: string[]
+  reviews: Review[]
+}
+export interface Agency {
+  id: string
+  name: string
+  city: string
+  since: number
+  reply: string
+}
+export interface Package {
+  id: string
+  dest: SceneKind
+  agency: string
+  title: string
+  nights: number
+  price: number
+  rating: number
+  ratings: number
+  travel: string
+  stay: string
+  meals: string
+  maxGroup: number
+  includes: string[]
+  excludes: string[]
+}
+
+export const agencies: Agency[] = [
+  {
+    id: 'chinar',
+    name: 'Chinar Road Travels',
+    city: 'Islamabad',
+    since: 2011,
+    reply: 'Usually replies in 2 hours',
+  },
+  {
+    id: 'saffron',
+    name: 'Saffron Caravan',
+    city: 'Lahore',
+    since: 2015,
+    reply: 'Usually replies the same day',
+  },
+  { id: 'markhor', name: 'Markhor Trails', city: 'Gilgit', since: 2008, reply: 'Usually replies in 5 hours' },
+  {
+    id: 'samandar',
+    name: 'Samandar Tours',
+    city: 'Karachi',
+    since: 2017,
+    reply: 'Usually replies in 1 hour',
+  },
+  {
+    id: 'dosti',
+    name: 'Dosti Holidays',
+    city: 'Rawalpindi',
+    since: 2019,
+    reply: 'Usually replies in 3 hours',
+  },
+]
+
+const all = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+export const destinations: Destination[] = [
+  {
+    id: 'hunza',
+    name: 'Hunza',
+    region: 'Gilgit-Baltistan',
+    line: 'Old forts, apricot trees and Rakaposhi from the roof',
+    months: [3, 4, 5, 6, 7, 8, 9, 10],
+    season: 'April to November',
+    off: 'Very cold, with some hotels closed',
+    days: [
+      'Drive up the Karakoram Highway to Chilas',
+      'Reach Karimabad and walk the bazaar',
+      'Baltit Fort, Altit Fort and the old village',
+      'Boat on Attabad Lake, then lunch in Gulmit',
+      'Khunjerab Pass day trip',
+      'Hopper Glacier viewpoint in Nagar',
+      'Sunrise at Duikar, then start the drive home',
+      'Drive home',
+    ],
+    reviews: [
+      {
+        by: 'Hira',
+        stars: 5,
+        text: 'Duikar at sunrise was worth the 4 am alarm. The driver knew every bend.',
+      },
+      { by: 'Usman', stars: 4, text: 'Great stops, but the first day is a very long drive. Take snacks.' },
+    ],
+  },
+  {
+    id: 'skardu',
+    name: 'Skardu',
+    region: 'Gilgit-Baltistan',
+    line: 'A cold desert, still lakes and the road to K2',
+    months: [3, 4, 5, 6, 7, 8, 9],
+    season: 'April to October',
+    off: 'Below freezing, and flights often cancel',
+    days: [
+      'Arrive in Skardu and rest',
+      'Shangrila and Upper Kachura Lake',
+      'Sarfaranga Cold Desert at sunset',
+      'Shigar Fort and the wooden mosque',
+      'Manthokha Waterfall',
+      'Deosai Plains by jeep',
+      'Free morning, then travel home',
+      'Travel home',
+    ],
+    reviews: [
+      { by: 'Zoya', stars: 5, text: 'Sand dunes with snow behind them. I still do not believe the photos.' },
+      {
+        by: 'Bilal',
+        stars: 4,
+        text: 'Our flight moved by a day and the agency rebooked the hotel without fuss.',
+      },
+    ],
+  },
+  {
+    id: 'fairy',
+    name: 'Fairy Meadows',
+    region: 'Gilgit-Baltistan',
+    line: 'Wooden cabins facing Nanga Parbat',
+    months: [4, 5, 6, 7, 8, 9],
+    season: 'May to October',
+    off: 'The track is normally closed by snow',
+    days: [
+      'Drive to Chilas',
+      'Jeep to Tato, then hike to the meadows',
+      'Walk to Beyal Camp',
+      'Nanga Parbat base camp viewpoint',
+      'Hike down and drive to Naran or Besham',
+      'Drive home',
+    ],
+    reviews: [
+      { by: 'Danish', stars: 5, text: 'The jeep track is scary, the view is not. Bring proper shoes.' },
+      {
+        by: 'Mahnoor',
+        stars: 4,
+        text: 'Cabins are basic and cold at night, but the bonfire crew was lovely.',
+      },
+    ],
+  },
+  {
+    id: 'swat',
+    name: 'Swat',
+    region: 'Khyber Pakhtunkhwa',
+    line: 'Green valleys, trout and snow at Malam Jabba',
+    months: all,
+    season: 'All year, with skiing from December',
+    off: '',
+    days: [
+      'Drive to Mingora and the Fizagat riverside',
+      'Malam Jabba chairlift',
+      'Kalam bazaar and Ushu Forest',
+      'Mahodand Lake by jeep, or Kalam if there is snow',
+      'Swat Museum, then drive home',
+      'Drive home',
+    ],
+    reviews: [
+      { by: 'Areeba', stars: 5, text: 'Went with my parents. Easy pace, clean rooms, and the best trout.' },
+      { by: 'Hamza', stars: 4, text: 'Malam Jabba was crowded on Sunday. Ask for a weekday.' },
+    ],
+  },
+  {
+    id: 'naran',
+    name: 'Naran',
+    region: 'Khyber Pakhtunkhwa',
+    line: 'Saif ul Malook, river camps and Babusar Top',
+    months: [4, 5, 6, 7, 8, 9],
+    season: 'May to October',
+    off: 'The road past Kaghan is normally closed by snow',
+    days: [
+      'Drive to Naran through Balakot',
+      'Jeep to Lake Saif ul Malook',
+      'Lulusar Lake and Babusar Top',
+      'Rafting on the Kunhar, then a slow evening',
+      'Drive home through Shogran',
+    ],
+    reviews: [
+      { by: 'Saad', stars: 4, text: 'Good value for a hostel group. The jeep to the lake was included.' },
+      { by: 'Iqra', stars: 5, text: 'We had six people and one van to ourselves. Very smooth.' },
+    ],
+  },
+  {
+    id: 'neelum',
+    name: 'Neelum Valley',
+    region: 'Azad Kashmir',
+    line: 'Wooden villages above a fast green river',
+    months: [3, 4, 5, 6, 7, 8, 9, 10],
+    season: 'April to November',
+    off: 'Upper villages are normally cut off by snow',
+    days: [
+      'Drive to Muzaffarabad and on to Keran',
+      'Upper Neelum village walk',
+      'Sharda and its old university ruins',
+      'Kel, then the chairlift to Arang Kel',
+      'Riverside breakfast, then drive home',
+      'Drive home',
+    ],
+    reviews: [
+      {
+        by: 'Fatima',
+        stars: 5,
+        text: 'Arang Kel looks like a painting. Carry your original CNIC for the checkposts.',
+      },
+      { by: 'Taha', stars: 4, text: 'No phone signal for two days, which turned out to be the best part.' },
+    ],
+  },
+  {
+    id: 'lahore',
+    name: 'Lahore',
+    region: 'Punjab',
+    line: 'Walled city walks and food until 2 am',
+    months: [0, 1, 2, 3, 9, 10, 11],
+    season: 'October to April',
+    off: 'Very hot in the daytime',
+    days: [
+      'Arrive, then dinner on Fort Road',
+      'Walled City walk and Wazir Khan Mosque',
+      'Lahore Fort, Shalimar Gardens and the bazaars',
+      'Museum, last breakfast and travel home',
+    ],
+    reviews: [
+      { by: 'Noor', stars: 5, text: 'The food walk alone was worth it. Go hungry.' },
+      { by: 'Ahmed', stars: 4, text: 'Good guide in the old city. Morning fog delayed our bus.' },
+    ],
+  },
+  {
+    id: 'coast',
+    name: 'Kund Malir',
+    region: 'Balochistan',
+    line: 'An empty beach where the desert meets the sea',
+    months: [0, 1, 2, 9, 10, 11],
+    season: 'October to March',
+    off: 'Very hot, with rough seas in the monsoon',
+    days: [
+      'Drive the Makran Coastal Highway to the beach',
+      'Hingol National Park and the Princess of Hope',
+      'Mud volcanoes at sunrise, then drive home',
+    ],
+    reviews: [
+      { by: 'Rameen', stars: 5, text: 'Four hours from Karachi and not a single person on the sand.' },
+      { by: 'Osama', stars: 4, text: 'Camp food was better than expected. Bring a power bank.' },
+    ],
+  },
+  {
+    id: 'istanbul',
+    name: 'Istanbul',
+    region: 'Türkiye',
+    line: 'Ferries, bazaars and tea on two continents',
+    months: all,
+    season: 'All year, warmest from April to October',
+    off: '',
+    days: [
+      'Fly in and settle near Sultanahmet',
+      'Hagia Sophia, Blue Mosque and the cisterns',
+      'Bosphorus ferry and the Asian side',
+      'Grand Bazaar and Süleymaniye',
+      'Galata, Istiklal Street and Balat',
+      'Day trip to the Princes Islands',
+      'Last breakfast and fly home',
+    ],
+    reviews: [
+      {
+        by: 'Sana',
+        stars: 5,
+        text: 'Hotel was a five minute walk from the tram. Airport pickup was on time.',
+      },
+      { by: 'Junaid', stars: 4, text: 'One shopping stop too many, but the guide was excellent.' },
+    ],
+  },
+  {
+    id: 'baku',
+    name: 'Baku',
+    region: 'Azerbaijan',
+    line: 'An old walled city beside the Caspian',
+    months: all,
+    season: 'All year, mildest in spring and autumn',
+    off: '',
+    days: [
+      'Fly in, then an evening on the Boulevard',
+      'Old City and the Maiden Tower',
+      'Gobustan rock art and mud volcanoes',
+      'Gabala by cable car',
+      'Ateshgah Fire Temple and Yanar Dag',
+      'Free morning and fly home',
+    ],
+    reviews: [
+      { by: 'Maryam', stars: 4, text: 'Great first trip abroad for our office group. Very windy in winter.' },
+      { by: 'Faizan', stars: 5, text: 'Gabala was the highlight. Everything ran on time.' },
+    ],
+  },
+]
+
+const road = ['Transport for the whole trip', 'Fuel and tolls', 'Driver and guide']
+const air = ['Return flights', 'Airport transfers', 'Local guide']
+type Row = [
+  SceneKind,
+  string,
+  string,
+  number,
+  number,
+  number,
+  number,
+  string,
+  string,
+  string,
+  number,
+  string[],
+  string[],
+]
+const rows: Row[] = [
+  [
+    'hunza',
+    'markhor',
+    'Hunza the slow way',
+    6,
+    78500,
+    4.8,
+    214,
+    'Private van',
+    '3-star, valley view',
+    'Breakfast and dinner',
+    14,
+    [...road, 'Attabad boat ride', 'Fort tickets'],
+    ['Lunch', 'Khunjerab permit'],
+  ],
+  [
+    'hunza',
+    'dosti',
+    'Hunza with the hostel gang',
+    5,
+    46900,
+    4.3,
+    388,
+    'Shared coaster',
+    'Guesthouse, 3 to a room',
+    'Breakfast',
+    22,
+    [...road, 'Bonfire night'],
+    ['Lunch and dinner', 'Fort tickets', 'Boat rides'],
+  ],
+  [
+    'hunza',
+    'chinar',
+    'Hunza and Khunjerab by air',
+    4,
+    124000,
+    4.7,
+    96,
+    'Flight and jeep',
+    '4-star resort',
+    'All meals',
+    8,
+    [...air, 'Private jeep', 'Khunjerab permit'],
+    ['Extra nights if the flight cancels'],
+  ],
+  [
+    'skardu',
+    'markhor',
+    'Skardu and Deosai by jeep',
+    7,
+    98000,
+    4.9,
+    173,
+    'Van and jeep',
+    '3-star and one camp night',
+    'Breakfast and dinner',
+    10,
+    [...road, 'Deosai jeep', 'Camping gear'],
+    ['Lunch'],
+  ],
+  [
+    'skardu',
+    'chinar',
+    'Skardu long weekend',
+    4,
+    112500,
+    4.6,
+    141,
+    'Flight and jeep',
+    '4-star lakeside',
+    'Breakfast and dinner',
+    12,
+    [...air, 'Shigar Fort tickets'],
+    ['Lunch', 'Boat rides'],
+  ],
+  [
+    'skardu',
+    'dosti',
+    'Skardu on a student budget',
+    7,
+    57500,
+    4.2,
+    265,
+    'Shared coaster',
+    'Guesthouse, 4 to a room',
+    'Breakfast',
+    24,
+    [...road, 'Cold Desert evening'],
+    ['Lunch and dinner', 'Deosai jeep'],
+  ],
+  [
+    'fairy',
+    'markhor',
+    'Fairy Meadows and Beyal Camp',
+    5,
+    54000,
+    4.8,
+    302,
+    'Van, jeep and hike',
+    'Wooden cabins',
+    'All meals',
+    12,
+    [...road, 'Tato jeep', 'Porter for shared bags'],
+    ['Personal porter', 'Horse ride'],
+  ],
+  [
+    'fairy',
+    'dosti',
+    'Nanga Parbat quick trek',
+    4,
+    38500,
+    4.1,
+    187,
+    'Shared coaster and hike',
+    'Tents',
+    'Breakfast and dinner',
+    20,
+    [...road, 'Camping gear'],
+    ['Lunch', 'Horse ride'],
+  ],
+  [
+    'swat',
+    'chinar',
+    'Swat for the family',
+    4,
+    52000,
+    4.7,
+    229,
+    'Private van',
+    '4-star, heated rooms',
+    'Breakfast and dinner',
+    12,
+    [...road, 'Chairlift tickets', 'Mahodand jeep'],
+    ['Lunch', 'Ski rental'],
+  ],
+  [
+    'swat',
+    'dosti',
+    'Malam Jabba snow weekend',
+    2,
+    24500,
+    4.3,
+    341,
+    'Shared coaster',
+    'Guesthouse, 3 to a room',
+    'Breakfast',
+    26,
+    [...road, 'Bonfire night'],
+    ['Lunch and dinner', 'Ski rental', 'Chairlift tickets'],
+  ],
+  [
+    'swat',
+    'saffron',
+    'Kalam and the forest',
+    3,
+    39800,
+    4.5,
+    118,
+    'Private van',
+    '3-star, river view',
+    'Breakfast and dinner',
+    14,
+    [...road, 'Ushu Forest walk'],
+    ['Lunch', 'Jeep hire'],
+  ],
+  [
+    'naran',
+    'saffron',
+    'Naran and Babusar Top',
+    4,
+    43500,
+    4.5,
+    276,
+    'Private van',
+    '3-star, river view',
+    'Breakfast and dinner',
+    14,
+    [...road, 'Saif ul Malook jeep'],
+    ['Lunch', 'Rafting'],
+  ],
+  [
+    'naran',
+    'dosti',
+    'Naran weekend run',
+    2,
+    23900,
+    4.0,
+    410,
+    'Shared coaster',
+    'Guesthouse, 4 to a room',
+    'Breakfast',
+    26,
+    [...road],
+    ['Lunch and dinner', 'All jeep rides'],
+  ],
+  [
+    'neelum',
+    'chinar',
+    'Keran, Sharda and Arang Kel',
+    5,
+    49500,
+    4.6,
+    198,
+    'Private van',
+    '3-star, riverside',
+    'Breakfast and dinner',
+    12,
+    [...road, 'Arang Kel chairlift'],
+    ['Lunch', 'Horse ride'],
+  ],
+  [
+    'neelum',
+    'dosti',
+    'Neelum with friends',
+    3,
+    28900,
+    4.2,
+    254,
+    'Shared coaster',
+    'Wooden guesthouse',
+    'Breakfast',
+    22,
+    [...road, 'Bonfire night'],
+    ['Lunch and dinner', 'Chairlift tickets'],
+  ],
+  [
+    'lahore',
+    'saffron',
+    'Lahore, one bite at a time',
+    3,
+    41000,
+    4.9,
+    156,
+    'Private van',
+    'Heritage hotel',
+    'Breakfast and food walks',
+    10,
+    [...road, 'Two food walks', 'Fort and museum tickets'],
+    ['Other dinners'],
+  ],
+  [
+    'lahore',
+    'dosti',
+    'Lahore weekend',
+    2,
+    19500,
+    4.1,
+    322,
+    'Shared coaster',
+    '3-star, city centre',
+    'Breakfast',
+    26,
+    [...road, 'Walled City guide'],
+    ['Lunch and dinner', 'Entry tickets'],
+  ],
+  [
+    'coast',
+    'samandar',
+    'Kund Malir beach camp',
+    2,
+    21500,
+    4.7,
+    288,
+    'Shared coaster',
+    'Beach tents',
+    'All meals',
+    24,
+    [...road, 'Bonfire and barbecue', 'Camping gear'],
+    ['Snacks'],
+  ],
+  [
+    'coast',
+    'samandar',
+    'Makran coast in comfort',
+    2,
+    36500,
+    4.6,
+    87,
+    'Private 4x4',
+    'Beach huts',
+    'All meals',
+    8,
+    [...road, 'Mud volcano visit'],
+    ['Snacks'],
+  ],
+  [
+    'istanbul',
+    'saffron',
+    'Istanbul without the rush',
+    6,
+    318000,
+    4.7,
+    134,
+    'Flight and private van',
+    '4-star, Sultanahmet',
+    'Breakfast',
+    14,
+    [...air, 'Bosphorus ferry', 'Museum tickets'],
+    ['Lunch and dinner', 'Visa fee'],
+  ],
+  [
+    'istanbul',
+    'samandar',
+    'Istanbul city break',
+    4,
+    246000,
+    4.4,
+    201,
+    'Flight and metro card',
+    '3-star, Taksim',
+    'Breakfast',
+    20,
+    [...air, 'Old City walk'],
+    ['Lunch and dinner', 'Visa fee', 'Museum tickets'],
+  ],
+  [
+    'baku',
+    'samandar',
+    'Baku and Gabala',
+    5,
+    212000,
+    4.6,
+    167,
+    'Flight and private van',
+    '4-star, near the Boulevard',
+    'Breakfast',
+    16,
+    [...air, 'Gabala cable car', 'Gobustan tickets'],
+    ['Lunch and dinner', 'Visa fee'],
+  ],
+  [
+    'baku',
+    'dosti',
+    'Baku for four days',
+    3,
+    168000,
+    4.2,
+    119,
+    'Flight and shared van',
+    '3-star, city centre',
+    'Breakfast',
+    24,
+    [...air, 'Old City walk'],
+    ['Lunch and dinner', 'Visa fee', 'Gabala trip'],
+  ],
+]
+export const packages: Package[] = rows.map(
+  ([
+    dest,
+    agency,
+    title,
+    nights,
+    price,
+    rating,
+    ratings,
+    travel,
+    stay,
+    meals,
+    maxGroup,
+    includes,
+    excludes,
+  ]) => ({
+    id: title.toLowerCase().replace(/[^a-z]+/g, '-'),
+    dest,
+    agency,
+    title,
+    nights,
+    price,
+    rating,
+    ratings,
+    travel,
+    stay,
+    meals,
+    maxGroup,
+    includes,
+    excludes,
+  }),
+)
+
+export const getDest = (id: string) => destinations.find((d) => d.id === id)
+export const getPkg = (id?: string | null) => packages.find((p) => p.id === id)
+export const getAgency = (id: string) => agencies.find((a) => a.id === id)!
+
+/** One line per day. Long routes are trimmed in the middle so the last day is always the trip home. */
+export function itinerary(p: Package): string[] {
+  const d = getDest(p.dest)!.days,
+    n = p.nights + 1
+  if (d.length <= n)
+    return [...d.slice(0, -1), ...Array(n - d.length).fill('Free day to explore'), d[d.length - 1]]
+  return [...d.slice(0, n - 1), 'Travel home']
+}
