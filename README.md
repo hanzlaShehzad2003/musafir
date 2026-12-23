@@ -1,5 +1,7 @@
 # Musafir
 
+**[Open the live app](https://musafir-topaz-alpha.vercel.app)**
+
 **Musafir** (مسافر, "traveller") is a mobile-first web app for planning and booking group trips. Pick a destination, dates and budget, compare packages, vote as a group, send a booking request and split the costs.
 
 Built as a semester project with React, TypeScript, Vite and a Vercel serverless function. The agencies, prices, ratings and reviews are samples, and no payment is taken.
