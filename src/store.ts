@@ -6,6 +6,8 @@ interface State {
   search: Search
   trips: Record<string, Trip>
   compare: string[]
+  saved: string[]
+  theme: 'auto' | 'light' | 'dark'
 }
 const KEY = 'musafir:1'
 const today = () => iso(new Date())
@@ -17,7 +19,14 @@ export const defaultSearch = (): Search => ({
   budget: 60000,
   kind: 'friends',
 })
-const fresh = (): State => ({ me: null, search: defaultSearch(), trips: {}, compare: [] })
+const fresh = (): State => ({
+  me: null,
+  search: defaultSearch(),
+  trips: {},
+  compare: [],
+  saved: [],
+  theme: 'auto',
+})
 
 function load(): State {
   try {

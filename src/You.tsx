@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { ChevronRight, Store } from 'lucide-react'
+import { loadDemo } from './demo'
 import { getAgency, getPkg } from './data'
 import { fmtDate, plural, rs, view, type Request } from './logic'
 import { patch, reset, set, useStore } from './store'
 import { Empty, go, Header, Sheet, toast } from './ui'
 
 export function You() {
-  const { me, trips } = useStore()
+  const { me, trips, theme } = useStore()
   const [name, setName] = useState(me!.name),
     [sure, setSure] = useState(false)
   const waiting = Object.values(trips).filter((t) => view(t).request?.status === 'sent').length
@@ -50,6 +51,37 @@ export function You() {
           </span>
           <ChevronRight size={20} />
         </a>
+        <h2>Appearance</h2>
+        <div className="chips" role="group" aria-label="Appearance">
+          {(
+            [
+              ['auto', 'Match phone'],
+              ['light', 'Light'],
+              ['dark', 'Dark'],
+            ] as const
+          ).map(([k, l]) => (
+            <button
+              key={k}
+              className="chip"
+              aria-pressed={theme === k}
+              onClick={() => set(() => ({ theme: k }))}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+        <h2>Demo trips</h2>
+        <p>Adds a trip that is still voting and one that is booked, with costs and a packing list.</p>
+        <button
+          className="btn ghost gap"
+          onClick={() => {
+            loadDemo()
+            toast('Two demo trips added')
+            go('/trips')
+          }}
+        >
+          Load demo trips
+        </button>
         <h2>About Musafir</h2>
         <p>
           Musafir (مسافر) means traveller. It’s a semester project for planning and booking group trips. The

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Check, Copy, Plus, Send, Share2, Trash2, WifiOff } from 'lucide-react'
+import { loadDemo } from './demo'
 import { getAgency, getPkg } from './data'
 import {
   balances,
+  categories,
   fmtDate,
   plural,
   rs,
@@ -14,6 +16,7 @@ import {
   type Trip,
   type View,
 } from './logic'
+import { Plan, Spending } from './Plan'
 import { Scene } from './Scene'
 import { get, join, patch, peek, pull, removeTrip, share, uid, useStore, whoAmI } from './store'
 import { Avatar, Empty, go, Header, Sheet, Stepper, toast } from './ui'
@@ -46,6 +49,15 @@ export function Trips() {
             <a className="btn" href="#/">
               Find a package
             </a>
+            <button
+              className="btn ghost gap"
+              onClick={() => {
+                loadDemo()
+                toast('Two demo trips added')
+              }}
+            >
+              Load demo trips
+            </button>
           </Empty>
         ) : (
           <ul className="trips">
@@ -116,6 +128,7 @@ export function TripPage({ id, tab }: { id: string; tab: string }) {
   const tabs = [
     ['options', solo ? 'Options' : 'Vote'],
     ['booking', 'Booking'],
+    ['plan', 'Plan'],
     ['costs', 'Costs'],
     ['people', 'People'],
   ]
@@ -143,6 +156,8 @@ export function TripPage({ id, tab }: { id: string; tab: string }) {
         )}
         {tab === 'booking' ? (
           <Booking t={t} v={v} />
+        ) : tab === 'plan' ? (
+          <Plan t={t} v={v} />
         ) : tab === 'costs' ? (
           <Costs t={t} v={v} />
         ) : tab === 'people' ? (
@@ -439,7 +454,14 @@ function Booking({ t, v }: { t: Trip; v: View }) {
             Pick another package
           </button>
         )}
-        {cost && <ExpenseSheet t={t} v={v} start={{ title, amount: total }} onClose={() => setCost(false)} />}
+        {cost && (
+          <ExpenseSheet
+            t={t}
+            v={v}
+            start={{ title, amount: total, c: 'Package' }}
+            onClose={() => setCost(false)}
+          />
+        )}
       </>
     )
   }
@@ -535,6 +557,7 @@ function Costs({ t, v }: { t: Trip; v: View }) {
               </ul>
             </>
           )}
+          <Spending v={v} />
           <div className="row">
             <h2>Costs</h2>
             <button className="btn small" onClick={() => setAdd(true)}>
@@ -598,12 +621,13 @@ function ExpenseSheet({
 }: {
   t: Trip
   v: View
-  start?: { title: string; amount: number }
+  start?: { title: string; amount: number; c: string }
   onClose: () => void
 }) {
   const [title, setTitle] = useState(start?.title ?? ''),
     [amount, setAmount] = useState(start ? String(start.amount) : ''),
     [by, setBy] = useState(whoAmI(t)),
+    [c, setC] = useState(start?.c ?? 'Travel'),
     [among, setAmong] = useState(v.members.map((m) => m.id))
   const n = Math.round(Number(amount)),
     ok = title.trim() && n > 0 && n < 1e9 && among.length > 0
@@ -614,7 +638,7 @@ function ExpenseSheet({
         onSubmit={(e) => {
           e.preventDefault()
           if (!ok) return
-          patch(t.id, { ['x:' + uid()]: { title: title.trim(), amount: n, by, among, at: Date.now() } })
+          patch(t.id, { ['x:' + uid()]: { title: title.trim(), amount: n, by, c, among, at: Date.now() } })
           toast('Cost added')
           onClose()
           go(`/trip/${t.id}/costs`)
@@ -645,6 +669,16 @@ function ExpenseSheet({
             required
           />
         </label>
+        <fieldset>
+          <legend>Category</legend>
+          <div className="chips">
+            {categories.map((x) => (
+              <button type="button" key={x} className="chip" aria-pressed={c === x} onClick={() => setC(x)}>
+                {x}
+              </button>
+            ))}
+          </div>
+        </fieldset>
         <fieldset>
           <legend>Who paid?</legend>
           <div className="chips">

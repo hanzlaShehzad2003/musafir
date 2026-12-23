@@ -1,7 +1,10 @@
 import { expect, test } from 'vitest'
+import { guides, project } from '../src/guide'
 import { destinations, itinerary, packages } from '../src/data'
 import {
   addDays,
+  daysUntil,
+  spending,
   applyPatch,
   balances,
   fit,
@@ -82,3 +85,45 @@ test('votes: ties show both leaders, votes for removed options do not count', ()
 })
 test('patches add and remove', () =>
   expect(applyPatch({ a: 1, b: 2 }, { a: null, c: 3 })).toEqual({ b: 2, c: 3 }))
+
+test('match score is out of 100 and drops when a package does not fit', () => {
+  for (const p of packages) {
+    const f = fit(p, s)
+    expect(f.score).toBeGreaterThanOrEqual(0)
+    expect(f.score).toBeLessThanOrEqual(100)
+  }
+  const swat = packages.find((p) => p.title === 'Swat for the family')!
+  expect(fit(swat, s).score).toBeGreaterThan(fit(swat, { ...s, budget: 30000 }).score)
+  expect(fit(swat, s).score).toBeGreaterThan(fit(swat, { ...s, people: 20 }).score)
+})
+test('countdown', () => expect(daysUntil('2027-01-02', '2026-12-30')).toBe(3))
+test('spending adds up by category, biggest first', () => {
+  const v = trip({
+    'x:1': { title: 'Tea', amount: 100, by: 'a', c: 'Food', among: ['a'], at: 1 },
+    'x:2': { title: 'Van', amount: 900, by: 'a', c: 'Travel', among: ['a'], at: 2 },
+    'x:3': { title: 'Old cost', amount: 50, by: 'a', among: ['a'], at: 3 },
+    'x:4': { title: 'Dinner', amount: 400, by: 'b', c: 'Food', among: ['a'], at: 4 },
+  })
+  expect(spending(v)).toEqual([
+    { name: 'Travel', amount: 900 },
+    { name: 'Food', amount: 500 },
+    { name: 'Other', amount: 50 },
+  ])
+})
+test('every destination has a route, a weather stop and a packing list', () => {
+  for (const d of destinations) {
+    const g = guides[d.id]
+    expect(g.stops[g.weather]).toBeDefined()
+    expect(g.pack.length).toBeGreaterThan(4)
+    const pins = project(g.stops, 360, 230, 34)
+    pins.forEach((a, i) =>
+      pins.slice(i + 1).forEach((b) => expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(24)),
+    )
+    for (const q of project(g.stops, 360, 230, 34)) {
+      expect(q.x).toBeGreaterThanOrEqual(16)
+      expect(q.x).toBeLessThanOrEqual(344)
+      expect(q.y).toBeGreaterThanOrEqual(16)
+      expect(q.y).toBeLessThanOrEqual(214)
+    }
+  }
+})

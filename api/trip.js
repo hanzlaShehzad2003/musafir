@@ -5,7 +5,7 @@ const env = () => ({
   token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
 })
 const ID = /^[a-z0-9]{20}$/
-const FIELD = /^(meta|chosen|req|[mvxp]:[a-z0-9]{1,24}|o:[a-z-]{1,60})$/
+const FIELD = /^(meta|chosen|req|[mvxpk]:[a-z0-9]{1,24}|o:[a-z-]{1,60})$/
 const KEEP = 60 * 60 * 24 * 180
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } })
 

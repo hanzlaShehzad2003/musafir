@@ -5,6 +5,8 @@ import { set, uid, useStore } from './store'
 import { Toaster, useRoute } from './ui'
 import { Compare, Explore, PackagePage, Results } from './Explore'
 import { Join, TripPage, Trips } from './Trips'
+import { TripSheet } from './Plan'
+import { view } from './logic'
 import { Desk, You } from './You'
 
 export default function App() {
@@ -14,6 +16,15 @@ export default function App() {
   useEffect(() => {
     document.title = 'Musafir: plan and book group trips'
   }, [])
+  useEffect(() => {
+    const dark = matchMedia('(prefers-color-scheme: dark)')
+    const apply = () =>
+      (document.documentElement.dataset.theme =
+        s.theme === 'auto' ? (dark.matches ? 'dark' : 'light') : s.theme)
+    apply()
+    dark.addEventListener('change', apply)
+    return () => dark.removeEventListener('change', apply)
+  }, [s.theme])
   let body
   if (!s.me || leaving)
     body = (
@@ -35,10 +46,11 @@ export default function App() {
   else if (page === 'trips') body = <Trips />
   else if (page === 'trip') body = <TripPage key={a} id={a} tab={b || 'options'} />
   else if (page === 'join') body = <Join key={a} id={a} />
+  else if (page === 'sheet' && s.trips[a]) body = <TripSheet t={s.trips[a]} v={view(s.trips[a])} />
   else if (page === 'you') body = <You />
   else if (page === 'desk') body = <Desk />
   else body = <Explore />
-  const tab = ['trips', 'trip', 'join'].includes(page) ? 1 : ['you', 'desk'].includes(page) ? 2 : 0
+  const tab = ['trips', 'trip', 'join', 'sheet'].includes(page) ? 1 : ['you', 'desk'].includes(page) ? 2 : 0
   return (
     <>
       <ArchDefs />

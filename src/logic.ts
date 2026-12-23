@@ -24,6 +24,7 @@ export interface Expense {
   by: string
   among: string[]
   at: number
+  c?: string
 }
 export interface Payment {
   id: string
@@ -57,6 +58,8 @@ export const addDays = (s: string, n: number) => {
   const [y, m, d] = s.split('-').map(Number)
   return iso(new Date(y, m - 1, d + n))
 }
+/** Whole days from today. Negative once the day has passed. */
+export const daysUntil = (s: string, today = iso(new Date())) => nightsBetween(today, s)
 export const nightsBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / DAY)
 export const fmtDate = (s: string) => {
   const [y, m, d] = s.split('-').map(Number)
@@ -73,6 +76,7 @@ export interface Fit {
   tooMany: boolean
   offSeason: string
   score: number
+  parts: Record<'budget' | 'dates' | 'season' | 'group' | 'rating', number>
 }
 export function fit(pkg: Package, s: Search): Fit {
   const d = getDest(pkg.dest)!
@@ -80,9 +84,15 @@ export function fit(pkg: Package, s: Search): Fit {
   const extraNights = Math.max(0, pkg.nights - nightsBetween(s.start, s.end))
   const tooMany = s.people > pkg.maxGroup
   const offSeason = d.months.includes(Number(s.start.slice(5, 7)) - 1) ? '' : d.off
-  const score =
-    pkg.rating * 10 - (over / s.budget) * 60 - extraNights * 12 - (tooMany ? 40 : 0) - (offSeason ? 25 : 0)
-  return { pkg, total: pkg.price * s.people, over, extraNights, tooMany, offSeason, score }
+  const parts = {
+    budget: over ? Math.max(0, 35 - (over / s.budget) * 70) : 35,
+    dates: Math.max(0, 25 - extraNights * 8),
+    season: offSeason ? 0 : 20,
+    group: tooMany ? 0 : 10,
+    rating: Math.max(0, ((pkg.rating - 3.5) / 1.5) * 10),
+  }
+  const score = Object.values(parts).reduce((a, b) => a + b, 0)
+  return { pkg, total: pkg.price * s.people, over, extraNights, tooMany, offSeason, score, parts }
 }
 export type Sort = 'match' | 'price' | 'rating'
 export function search(s: Search, sort: Sort, onlyFits: boolean): Fit[] {
@@ -139,6 +149,25 @@ export function tally(v: View) {
     leaders: top ? v.options.filter((o) => count[o.id] === top).map((o) => o.id) : [],
     cast: Object.keys(v.votes).length,
   }
+}
+
+export interface PackItem {
+  id: string
+  t: string
+  at: number
+  done?: boolean
+  who?: string
+}
+export const packing = (t: Trip) => list<PackItem>(t.fields, 'k:').sort((a, b) => a.at - b.at)
+
+export const categories = ['Travel', 'Food', 'Activities', 'Package', 'Other']
+/** Total spent in each category, biggest first. */
+export function spending(v: Pick<View, 'expenses'>) {
+  const sums: Record<string, number> = {}
+  for (const e of v.expenses) sums[e.c ?? 'Other'] = (sums[e.c ?? 'Other'] ?? 0) + e.amount
+  return Object.entries(sums)
+    .map(([name, amount]) => ({ name, amount }))
+    .sort((a, b) => b.amount - a.amount)
 }
 
 /** Split whole rupees so the shares always add up to the full amount. */

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   AlertTriangle,
+  Heart,
   BedDouble,
   Bus,
   CalendarDays,
@@ -29,6 +30,8 @@ import {
   type Kind,
   type Sort,
 } from './logic'
+import { guides } from './guide'
+import { RouteMap } from './Plan'
 import { Scene } from './Scene'
 import { createTrip, get, patch, set, useStore, whoAmI } from './store'
 import { Empty, go, Header, Rating, Sheet, Stepper, toast } from './ui'
@@ -233,6 +236,43 @@ export const warnings = (f: Fit, start: string) =>
     f.tooMany && `Takes up to ${f.pkg.maxGroup} people`,
   ].filter(Boolean) as string[]
 
+const toggleSaved = (id: string) => {
+  const on = get().saved.includes(id)
+  set((s) => ({ saved: on ? s.saved.filter((x) => x !== id) : [...s.saved, id] }))
+  toast(on ? 'Removed from saved' : 'Saved')
+}
+const factors = [
+  ['budget', 'Budget', 35],
+  ['dates', 'Dates', 25],
+  ['season', 'Season', 20],
+  ['group', 'Group size', 10],
+  ['rating', 'Rating', 10],
+] as const
+
+function Match({ f }: { f: Fit }) {
+  return (
+    <details className="match">
+      <summary>
+        <b>{Math.round(f.score)}% match</b>
+        <span>See why</span>
+      </summary>
+      <ul>
+        {factors.map(([k, l, max]) => (
+          <li key={k}>
+            <span>{l}</span>
+            <div className="meter">
+              <i style={{ width: (f.parts[k] / max) * 100 + '%' }} />
+            </div>
+            <b>
+              {Math.round(f.parts[k])}/{max}
+            </b>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
 const toggleCompare = (id: string) => {
   const c = get().compare
   if (c.includes(id)) set(() => ({ compare: c.filter((x) => x !== id) }))
@@ -241,11 +281,12 @@ const toggleCompare = (id: string) => {
 }
 
 export function Results() {
-  const { search: q, compare } = useStore()
+  const { search: q, compare, saved } = useStore()
+  const [liked, setLiked] = useState(false)
   const [sort, setSort] = useState<Sort>('match')
   const [only, setOnly] = useState(false)
   const all = search(q, sort, false),
-    list = only ? all.filter((f) => !warnings(f, q.start).length) : all
+    list = all.filter((f) => (!only || !warnings(f, q.start).length) && (!liked || saved.includes(f.pkg.id)))
   return (
     <>
       <Header
@@ -270,13 +311,26 @@ export function Results() {
           <button className="chip" aria-pressed={only} onClick={() => setOnly(!only)}>
             Fits my plan
           </button>
+          <button className="chip" aria-pressed={liked} onClick={() => setLiked(!liked)}>
+            <Heart size={16} /> Saved
+          </button>
         </div>
         {!list.length ? (
           <Empty
-            title="Nothing fits all of that"
-            text="Turn off “Fits my plan”, raise the budget, or give the trip more nights."
+            title={liked ? 'No saved packages here' : 'Nothing fits all of that'}
+            text={
+              liked
+                ? 'Open a package and tap the heart to save it.'
+                : 'Turn off “Fits my plan”, raise the budget, or give the trip more nights.'
+            }
           >
-            <button className="btn" onClick={() => setOnly(false)}>
+            <button
+              className="btn"
+              onClick={() => {
+                setOnly(false)
+                setLiked(false)
+              }}
+            >
               Show all {all.length} packages
             </button>
           </Empty>
@@ -298,6 +352,7 @@ export function Results() {
                         {plural(f.pkg.nights, 'night')}, {f.pkg.travel.toLowerCase()}
                       </span>
                       <Rating n={f.pkg.rating} count={f.pkg.ratings} />
+                      <span className="pct">{Math.round(f.score)}% match</span>
                     </span>
                   </a>
                   <div className="r-foot">
@@ -342,7 +397,7 @@ export function Results() {
 }
 
 export function PackagePage({ id }: { id: string }) {
-  const { search: q } = useStore()
+  const { search: q, saved } = useStore()
   const [add, setAdd] = useState(false)
   const p = getPkg(id)
   if (!p)
@@ -370,6 +425,14 @@ export function PackagePage({ id }: { id: string }) {
         >
           <X size={22} />
         </button>
+        <button
+          className="round heart"
+          aria-pressed={saved.includes(p.id)}
+          aria-label="Save this package"
+          onClick={() => toggleSaved(p.id)}
+        >
+          <Heart size={21} fill={saved.includes(p.id) ? 'currentColor' : 'none'} />
+        </button>
       </div>
       <main className="page has-bar detail">
         <h1>{p.title}</h1>
@@ -382,6 +445,7 @@ export function PackagePage({ id }: { id: string }) {
             <AlertTriangle size={16} aria-hidden /> {x}.
           </p>
         ))}
+        <Match f={f} />
         <ul className="facts">
           <li>
             <CalendarDays />
@@ -413,6 +477,8 @@ export function PackagePage({ id }: { id: string }) {
             </li>
           ))}
         </ol>
+        <h2>The route</h2>
+        <RouteMap stops={guides[p.dest].stops} />
         <h2>What the price covers</h2>
         <ul className="covers">
           {p.includes.map((x) => (
