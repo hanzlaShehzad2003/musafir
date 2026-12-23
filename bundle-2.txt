@@ -1,0 +1,562 @@
+=====FILE src/style.css
+:root{--ink:#1D1F5A;--soft:#565B7E;--pea:#005A63;--deep:#00474F;--pink:#D6246E;--gold:#FFB21A;--mist:#E8F3F4;--line:#CFE0E3;--leaf:#1B6F52;--bad:#A8321A;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.45 'Hanken Grotesk Variable',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-tap-highlight-color:transparent}
+h1,h2,.price,.total b,.balance strong,.mark span{font-family:Lalezar,'Hanken Grotesk Variable',sans-serif;font-weight:400}
+h1{font-size:32px;line-height:1.05}h2{font-size:23px;line-height:1.15;margin:30px 0 12px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+a{color:var(--pea)}ul,ol{list-style:none;padding:0}small{font-size:14px}strong{font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.soft{color:var(--soft)}.center{text-align:center}.pad{padding:16px 4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.scene{display:block;width:100%;height:100%}
+.app{max-width:480px;min-height:100dvh;margin:0 auto;background:#fff;position:relative}
+/* header: the painted panel, edged with a truck fringe */
+.head{background:var(--pea);color:#fff;padding-top:env(safe-area-inset-top);position:relative;margin-bottom:12px}
+.head::after,.hero::after{content:'';position:absolute;left:0;right:0;top:100%;height:12px;background:radial-gradient(circle at 10px 0,var(--gold) 9.3px,transparent 10px) 0 0/40px 12px,radial-gradient(circle at 30px 0,var(--pink) 9.3px,transparent 10px) 0 0/40px 12px;border-top:3px solid var(--gold)}
+.head-in{padding:22px 20px 20px}.head-row{display:flex;gap:12px;align-items:center}.head p{margin-top:4px;opacity:.92;font-size:15px}
+.round{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff}
+.round.plain{background:none;color:var(--soft)}
+.page{padding:20px 20px 110px}.page>h2:first-child{margin-top:8px}.page.has-bar{padding-bottom:190px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:12px;background:var(--pink);color:#fff;font-weight:700;font-size:17px;text-decoration:none;text-align:center;width:100%}
+.btn:active{transform:translateY(1px)}.btn.small{min-height:44px;font-size:15px;padding:8px 16px;width:auto}
+.btn.ghost{background:#fff;color:var(--pea);box-shadow:inset 0 0 0 2px var(--pea)}.btn.on{background:var(--leaf)}
+.link{display:inline-flex;gap:6px;align-items:center;min-height:44px;color:var(--pea);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.link.danger{color:var(--bad);margin-top:28px}
+.chip{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;min-height:44px;padding:0 15px;border-radius:22px;background:var(--mist);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.input{display:block;width:100%;min-height:50px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:16px;margin-top:6px}
+.input:focus{border-color:var(--pea);outline:none}.input::placeholder{color:#6E7393}
+.stack{display:grid;gap:18px;margin-top:20px}.stack label,legend{font-weight:650}.stack label .input{font-weight:400}fieldset{border:0;padding:0;min-width:0}legend{margin-bottom:8px;padding:0}
+.stepper{display:flex;align-items:center;gap:6px}.stepper button{width:44px;height:44px;border-radius:50%;background:var(--mist);display:grid;place-items:center;color:var(--ink)}.stepper output{min-width:30px;text-align:center;font-weight:700;font-size:18px}
+.note{margin-top:28px;font-size:14px;color:var(--soft)}.lead{font-size:18px;margin-bottom:16px}
+.warn,.ok{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--bad);margin-top:8px}.warn svg,.ok svg{flex:none;margin-top:3px}.ok{color:var(--leaf)}
+.empty{text-align:center;padding:36px 8px}.empty p{color:var(--soft);margin:0 auto 22px;max-width:32ch}.empty h2{margin-top:0}
+.rating{display:inline-flex;align-items:center;gap:4px;font-size:15px}.rating svg{color:#E08A00}
+/* search */
+.search{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.wide{grid-column:1/-1}
+.field{background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;min-height:58px;display:flex;align-items:center;gap:12px;font-weight:650;min-width:0}
+.field>span{flex:1;min-width:0}.field small{display:block;color:var(--soft);font-weight:500;font-size:13px}.field input[type=date]{border:0;background:none;padding:0;width:100%;font-weight:650;min-height:24px;-webkit-appearance:none;appearance:none}
+.field:focus-within{outline:3px solid var(--gold)}.field input:focus-visible{outline:none}
+.budget{display:block;padding:12px 14px 6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--pea) var(--p),var(--line) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--gold);border:4px solid var(--ink)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--pea)}input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--gold);border:4px solid var(--ink)}
+.seg{display:grid;grid-template-columns:.8fr 1fr 1fr 1.35fr;background:var(--deep);border-radius:10px;padding:4px}.seg button{min-height:44px;border-radius:7px;text-align:center;font-weight:600;font-size:15px;color:#fff}.seg [aria-checked=true]{background:var(--gold);color:var(--ink)}
+.arch{display:block;clip-path:url(#arch);overflow:hidden}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px}.place{display:block;min-width:0}.place .arch{aspect-ratio:4/4.6}.place strong{display:block;font-size:18px;margin-top:8px}.place>span:last-child{color:var(--soft);font-size:15px}
+.filters{display:flex;gap:8px;align-items:center;overflow-x:auto;margin:0 -20px;padding:4px 20px 10px;scrollbar-width:none}.filters svg{flex:none}
+.results li{padding:20px 0;border-bottom:1px solid var(--line)}.results a{display:flex;gap:16px;color:inherit;text-decoration:none}.results .arch{width:112px;height:128px;flex:none}
+.r-main{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-top:4px;min-width:0;font-size:15px}.r-main strong{font-size:18px;line-height:1.2;margin-bottom:3px}
+.r-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.price{font-size:24px;line-height:1.1}
+.bar{position:fixed;bottom:calc(66px + env(safe-area-inset-bottom));left:50%;translate:-50%;width:100%;max-width:480px;background:#fff;border-top:3px solid var(--gold);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:4}.bar .btn{width:auto}.bar small{color:var(--soft)}
+.tabs{position:fixed;bottom:0;left:50%;translate:-50%;width:100%;max-width:480px;background:var(--ink);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs a{height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#C9CCEB;text-decoration:none;font-size:14px;font-weight:600}.tabs [aria-current]{color:var(--gold)}
+/* package */
+.hero{height:290px;position:relative;margin-bottom:12px}.hero .round{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;background:var(--ink)}
+.detail>.warn:first-of-type{margin-top:14px}.facts{margin-top:18px;display:grid;gap:12px}.facts li{display:flex;gap:12px}.facts svg{color:var(--pink);flex:none;width:22px}
+.days{border-left:3px solid var(--gold);margin-left:6px}.days li{padding:0 0 16px 20px;position:relative}.days li:last-child{padding-bottom:0}.days li::before{content:'';position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--pink);border:3px solid #fff}.days b{display:block;font-size:14px;color:var(--soft)}
+.covers{display:grid;gap:9px}.covers li{display:flex;gap:10px;align-items:center}.covers svg{color:var(--leaf);flex:none}.covers .no{color:var(--soft)}.covers .no svg{color:var(--bad)}
+blockquote{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line)}blockquote p{font-size:17px}blockquote footer{color:var(--soft);font-size:15px;margin-top:4px}
+.table{overflow-x:auto;margin-right:-20px}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:12px 10px 12px 0;min-width:122px;font-size:15px}tbody tr{border-top:1px solid var(--line)}tbody th{min-width:84px;width:84px;font-weight:500;color:var(--soft);position:sticky;left:0;background:#fff}thead td{min-width:84px}thead a{color:inherit;text-decoration:none;display:block;line-height:1.25}thead .arch{width:100px;height:108px;margin-bottom:8px}td em{display:block;font-style:normal;color:var(--leaf);font-weight:650}td .price{font-size:inherit}
+/* sheets */
+.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:88dvh;background:#fff;color:var(--ink);border-radius:20px 20px 0 0;overflow-y:auto;animation:up .24s ease-out}.sheet::backdrop{background:rgb(29 31 90/.55)}.sheet-in{padding:14px 20px calc(24px + env(safe-area-inset-bottom))}.sheet-top{display:flex;justify-content:space-between;align-items:center}.sheet-top h2{margin:8px 0}@keyframes up{from{transform:translateY(60px);opacity:0}}@keyframes down{from{transform:translateY(-30px);opacity:0}}
+.menu{display:grid;margin-top:8px}.menu button{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.menu strong,.menu small{display:block}.menu small{color:var(--soft)}.thumb{width:58px;height:58px;border-radius:10px;overflow:hidden;flex:none}.thumb.any{display:grid;place-items:center;background:var(--mist);color:var(--pea)}
+/* trips */
+.trips{display:grid;gap:26px}.trips a{color:inherit;text-decoration:none;display:block}.trips .scene{height:160px;border-radius:14px}.trips div{padding-top:10px}.trips strong{display:block;font-size:20px;line-height:1.2}.trip-foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px;min-height:32px}
+.state{color:var(--pea);font-weight:650}.state.confirmed{color:var(--leaf)}.state.declined{color:var(--bad)}
+.faces{display:flex;padding-left:6px}.faces .avatar{margin-left:-6px;box-shadow:0 0 0 2px #fff}.avatar{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;flex:none;line-height:1}
+.subtabs{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 -8px;background:var(--deep);border-radius:10px;padding:4px}.subtabs a{min-height:44px;display:grid;place-items:center;border-radius:7px;color:#fff;font-weight:600;text-decoration:none;font-size:15px}.subtabs [aria-current]{background:#fff;color:var(--ink)}
+.pass{background:var(--mist);margin:0 -20px 8px;padding:14px 20px}.pass>span{display:block;font-weight:600;margin-bottom:8px}.pass .chip{background:#fff}.pass .chip[aria-pressed=true]{background:var(--ink)}
+.callout{background:var(--gold);margin:-20px -20px 8px;padding:20px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.callout p{width:100%;font-size:18px;margin-bottom:6px}.callout .link{color:var(--ink)}
+.options{margin-bottom:22px}.options li{padding:18px 0;border-bottom:1px solid var(--line)}.opt-top{display:flex;gap:14px;color:inherit;text-decoration:none}.opt-top .arch{width:80px;height:92px;flex:none}.opt-top strong,.opt-top .soft{display:block}.opt-top strong{font-size:18px;line-height:1.2;margin:6px 0 3px}.opt-top .soft{font-size:15px}
+.votes{display:flex;align-items:center;gap:8px;margin-top:12px;min-height:28px;font-size:15px}.meter{flex:1;height:14px;border-radius:7px;background:var(--mist);overflow:hidden}.meter i{display:block;height:100%;border-radius:7px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,var(--pink) 14px 28px);transition:width .35s ease-out}
+.opt-act{display:flex;gap:16px;align-items:center;margin-top:12px}.opt-act .round{margin-left:auto}
+.ticket{border:2px solid var(--ink);border-radius:14px;overflow:hidden}.ticket .scene{height:130px}.ticket>div{padding:14px 18px 16px;border-top:4px dotted var(--gold)}.ticket h2{margin:0}.ticket dl{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0}.ticket dt{font-size:14px;color:var(--soft)}.ticket dd{margin:0;font-weight:700;font-size:18px}.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}.total b{font-size:28px;line-height:1}
+.line{margin:24px 0 18px 8px;border-left:3px solid var(--line)}.line li{padding:0 0 20px 22px;position:relative}.line li:last-child{padding-bottom:0}.line span{display:block;color:var(--soft);font-size:15px}.line li::before{content:'';position:absolute;left:-11px;top:2px;width:13px;height:13px;border-radius:50%;border:3px solid #fff;background:var(--soft)}.line .done::before{background:var(--leaf)}.line .now::before{background:var(--gold)}.line .bad::before{background:var(--bad)}.line+.soft{margin-bottom:16px}.line~.note{margin:0 0 18px}
+.balance{text-align:center;padding:8px 0 4px}.balance strong{display:block;font-size:50px;line-height:1.05;color:var(--leaf)}.balance .owe{color:var(--pink)}
+.settle li,.spend li,.people li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.settle span:first-child,.spend span:first-child,.people li>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}.spend .paid{color:var(--soft)}.page>.row{margin-top:26px}.page>.row h2{margin:0}
+.add{display:flex;gap:10px;margin-top:16px;align-items:flex-end}.add .btn{min-height:50px}.invite{background:var(--mist);margin:28px -20px 0;padding:22px 20px}.invite h2{margin:0 0 6px}.invite .btn{margin-top:16px}.url{word-break:break-all;font-size:14px;margin-top:8px;color:var(--soft);user-select:all}
+.rowlink{display:flex;gap:14px;align-items:center;margin:28px 0;padding:16px 0;border-block:1px solid var(--line);color:inherit;text-decoration:none}.rowlink span{flex:1}.rowlink strong,.rowlink small{display:block}.rowlink small{color:var(--soft)}.rowlink svg:first-child{color:var(--pink)}
+.desk li{padding:0 0 22px;margin-bottom:20px;border-bottom:1px solid var(--line)}.desk strong{font-size:19px}.desk .price{margin-top:6px}
+.toast-slot{position:fixed;left:50%;translate:-50%;top:calc(14px + env(safe-area-inset-top));z-index:9;pointer-events:none;width:max-content;max-width:min(90vw,440px)}.soft+.chips{margin-top:12px}.toast{background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;border-bottom:3px solid var(--gold);animation:down .2s ease-out}
+/* welcome */
+.welcome{min-height:100dvh;display:flex;flex-direction:column;background:var(--pea);color:#fff;overflow:hidden}.mark{padding:calc(34px + env(safe-area-inset-top)) 24px 0;text-align:center}.mark span{font-size:76px;line-height:1.2;color:var(--gold);display:block}.mark h1{font-size:42px}.mark p{font-size:18px;margin:6px auto 0;max-width:28ch}
+.road{flex:1;display:flex;align-items:flex-end;margin-top:14px;padding:0 14px;position:relative}.road::before{content:'';position:absolute;inset:auto 0 0;height:26px;background:repeating-linear-gradient(90deg,var(--gold) 0 34px,transparent 34px 60px) 0 14px/60px 4px repeat-x,var(--ink)}.truck{position:relative;width:100%;display:block;margin-bottom:-2px}
+.welcome form{background:var(--ink);padding:18px 24px calc(28px + env(safe-area-inset-bottom));display:grid;gap:10px}.welcome label{font-weight:650}.welcome input{min-height:54px;border:0;border-radius:10px;padding:0 16px;background:#fff;color:var(--ink);font-size:17px;width:100%}.welcome input::placeholder{color:#6E7393}
+.leaving .truck{animation:drive .9s cubic-bezier(.5,0,.8,.4) forwards}.leaving .wheel{animation:spin .5s linear infinite}@keyframes drive{to{transform:translateX(120%)}}@keyframes spin{to{transform:rotate(360deg)}}
+@media (min-width:700px){body{background:var(--deep) radial-gradient(circle at 20px 20px,#005A63 9px,transparent 10px) 0 0/40px 40px}.app{box-shadow:0 0 0 4px var(--gold)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+=====FILE src/Scene.tsx
+import type { ReactNode } from 'react'
+import type { SceneKind } from './data'
+
+const C = { ink: '#1D1F5A', pea: '#005A63', teal: '#0C8A8F', pink: '#D6246E', rose: '#F4709F', gold: '#FFB21A', orange: '#F26B21', sky: '#BFE6EA', leaf: '#23875A', lime: '#8CC152', white: '#FFFFFF', violet: '#5B4BA8', lilac: '#A79BDB', sand: '#F6D08A' }
+
+/** A sun drawn like a truck-panel flower: petals around a disc. */
+const Sun = ({ x, y, r, a = C.gold, b = C.orange }: { x: number; y: number; r: number; a?: string; b?: string }) => (
+  <g>{Array.from({ length: 14 }, (_, i) => <ellipse key={i} cx={x} cy={y - r * 1.22} rx={r * 0.2} ry={r * 0.42} fill={i % 2 ? a : b} transform={`rotate(${(i * 360) / 14} ${x} ${y})`} />)}
+    <circle cx={x} cy={y} r={r} fill={a} /><circle cx={x} cy={y} r={r * 0.7} fill={b} /><circle cx={x} cy={y} r={r * 0.4} fill={a} /></g>)
+/** A peak with a shaded side and a zigzag snow cap. */
+const Peak = ({ x, y, w, h, c = C.violet, d = C.ink, snow = 0.42 }: { x: number; y: number; w: number; h: number; c?: string; d?: string; snow?: number }) => {
+  const L = x - w / 2, R = x + w / 2, T = y - h, s = h * snow, k = (w / 2) * snow
+  return <g><path d={`M${L} ${y}L${x} ${T}L${R} ${y}Z`} fill={c} /><path d={`M${x} ${T}L${R} ${y}H${x + w * 0.08}L${x - w * 0.05} ${y - h * 0.45}L${x + w * 0.04} ${y - h * 0.7}Z`} fill={d} />
+    <path d={`M${x} ${T}L${x + k} ${T + s}L${x + k * 0.6} ${T + s * 0.78}L${x + k * 0.3} ${T + s * 1.12}L${x} ${T + s * 0.8}L${x - k * 0.35} ${T + s * 1.15}L${x - k * 0.62} ${T + s * 0.8}L${x - k} ${T + s}Z`} fill={C.white} /></g>
+}
+const Hill = ({ y, c, a = 18, flip = 1 }: { y: number; c: string; a?: number; flip?: number }) =>
+  <path d={`M0 ${y}C70 ${y - a * flip} 130 ${y - a * flip} 200 ${y}S340 ${y + a * flip} 400 ${y - 4}V260H0Z`} fill={c} />
+const Pine = ({ x, y, h, c = C.pea }: { x: number; y: number; h: number; c?: string }) =>
+  <g fill={c}><rect x={x - 1.5} y={y - 4} width="3" height="8" fill={C.ink} />{[0, 1, 2].map(i => <path key={i} d={`M${x} ${y - h + i * h * 0.24}l${h * (0.16 + i * 0.05)} ${h * 0.4}h${-2 * h * (0.16 + i * 0.05)}z`} />)}</g>
+const Poplar = ({ x, y, h, c = C.lime }: { x: number; y: number; h: number; c?: string }) =>
+  <g><rect x={x - 1.5} y={y - 6} width="3" height="8" fill={C.ink} /><ellipse cx={x} cy={y - h / 2 - 4} rx={h * 0.13} ry={h / 2} fill={c} /></g>
+const Blossom = ({ x, y, r }: { x: number; y: number; r: number }) =>
+  <g><path d={`M${x} ${y}V${y - r * 1.4}`} stroke={C.ink} strokeWidth="3" />{[[0, -2.1], [-0.8, -1.6], [0.8, -1.6], [-0.35, -1.2], [0.45, -1.15]].map(([a, b], i) => <circle key={i} cx={x + a * r} cy={y + b * r} r={r * 0.62} fill={i % 2 ? C.rose : '#FBC1D6'} />)}</g>
+const Cabin = ({ x, y, s = 1, c = C.orange }: { x: number; y: number; s?: number; c?: string }) =>
+  <g transform={`translate(${x} ${y}) scale(${s})`}><rect x="-16" y="-18" width="32" height="18" fill={c} /><path d="M-22 -16L0 -36L22 -16Z" fill={C.pink} /><path d="M-22 -16L0 -36L22 -16" fill="none" stroke={C.gold} strokeWidth="2.5" /><rect x="-4" y="-12" width="8" height="12" fill={C.ink} /><rect x="-13" y="-13" width="6" height="6" fill={C.gold} /><rect x="7" y="-13" width="6" height="6" fill={C.gold} /></g>
+const Boat = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) =>
+  <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-28 -6Q0 6 28 -6L20 8H-20Z" fill={C.pink} /><path d="M-25 -2Q0 9 25 -2" fill="none" stroke={C.gold} strokeWidth="2.5" /><path d="M-14 -6V-20H14V-6" fill="none" stroke={C.ink} strokeWidth="2" /><path d="M-18 -19Q0 -30 18 -19Z" fill={C.gold} /><path d="M-32 12h18M2 14h26" stroke={C.white} strokeWidth="2" strokeLinecap="round" /></g>
+const Waves = ({ y, n = 3, c = C.white }: { y: number; n?: number; c?: string }) =>
+  <g stroke={c} strokeWidth="2.2" strokeLinecap="round" fill="none" opacity=".75">{Array.from({ length: n * 3 }, (_, i) => <path key={i} d={`M${(i % 3) * 140 + (Math.floor(i / 3) % 2) * 60 + 8} ${y + Math.floor(i / 3) * 14}q8 -6 16 0t16 0`} />)}</g>
+const Dome = ({ x, y, r, c = C.white, d = C.gold }: { x: number; y: number; r: number; c?: string; d?: string }) =>
+  <g><path d={`M${x - r} ${y}C${x - r * 1.25} ${y - r * 0.9} ${x - r * 0.3} ${y - r * 1.15} ${x} ${y - r * 1.6}C${x + r * 0.3} ${y - r * 1.15} ${x + r * 1.25} ${y - r * 0.9} ${x + r} ${y}Z`} fill={c} /><path d={`M${x} ${y - r * 1.55}v${-r * 0.45}`} stroke={d} strokeWidth="2.5" /><circle cx={x} cy={y - r * 1.75} r={Math.max(2, r * 0.1)} fill={d} /><rect x={x - r} y={y - 3} width={r * 2} height="4" fill={d} /></g>
+const Minaret = ({ x, y, h, c = C.white, t = C.gold }: { x: number; y: number; h: number; c?: string; t?: string }) =>
+  <g><rect x={x - 4} y={y - h} width="8" height={h} fill={c} /><path d={`M${x - 6} ${y - h}L${x} ${y - h - 20}L${x + 6} ${y - h}Z`} fill={t} /><rect x={x - 7} y={y - h * 0.72} width="14" height="4" fill={t} /><rect x={x - 7} y={y - h - 1} width="14" height="4" fill={t} /></g>
+const Arches = ({ x, y, n, w, h, c }: { x: number; y: number; n: number; w: number; h: number; c: string }) =>
+  <g fill={c}>{Array.from({ length: n }, (_, i) => <path key={i} d={`M${x + i * w + 3} ${y}v${-h * 0.55}q0 ${-h * 0.25} ${(w - 6) / 2} ${-h * 0.45}q${(w - 6) / 2} ${h * 0.2} ${(w - 6) / 2} ${h * 0.45}v${h * 0.55}z`} />)}</g>
+const Sky = ({ c }: { c: string[] }) => <g>{c.map((k, i) => <rect key={i} y={(i * 170) / c.length} width="400" height={260} fill={k} />)}</g>
+
+const scenes: Record<SceneKind, ReactNode> = {
+  hunza: <><Sky c={['#7CCAD6', '#A5DBE0', '#D3EEEE']} /><Sun x={306} y={58} r={22} /><Peak x={80} y={190} w={210} h={130} c={C.lilac} d={C.violet} /><Peak x={205} y={200} w={240} h={176} /><Peak x={345} y={200} w={200} h={118} c={C.lilac} d={C.violet} />
+    <Hill y={184} c={C.teal} /><g transform="translate(262 176)"><path d="M-44 0L-38 -34H38L44 0Z" fill={C.sand} /><rect x="-30" y="-50" width="24" height="18" fill={C.white} /><rect x="0" y="-44" width="30" height="12" fill={C.white} /><path d="M-34 -50h32M-3 -44h36" stroke={C.pink} strokeWidth="4" /><Arches x={-30} y={-6} n={5} w={12} h={18} c={C.ink} /></g>
+    <Hill y={206} c={C.leaf} flip={-1} /><Poplar x={40} y={216} h={62} /><Poplar x={58} y={222} h={48} c={C.gold} /><Poplar x={356} y={222} h={58} /><Blossom x={112} y={238} r={17} /><Blossom x={318} y={246} r={15} /><Hill y={238} c={C.lime} a={8} /><Blossom x={186} y={256} r={19} /></>,
+  skardu: <><Sky c={['#F7B267', '#FBD19B', '#FDE8CB']} /><Sun x={104} y={66} r={24} a={C.white} b={C.gold} /><Peak x={40} y={176} w={190} h={100} c={C.lilac} d={C.violet} /><Peak x={250} y={180} w={230} h={150} /><Peak x={372} y={180} w={170} h={100} c={C.lilac} d={C.violet} /><rect y="170" width="400" height="40" fill={C.teal} /><Waves y={182} n={2} />
+    <path d="M0 206C60 180 120 184 176 212S300 224 400 188V260H0Z" fill={C.sand} /><path d="M96 190C130 192 150 200 176 212C150 226 120 236 60 260H0V230C50 222 88 208 96 190Z" fill="#E9A94F" /><path d="M400 214C340 214 280 232 230 260H400Z" fill="#E9A94F" />
+    <g transform="translate(272 214)" fill={C.ink}><path d="M-24 0V-14Q-22 -22 -14 -20Q-10 -32 -3 -20Q3 -32 9 -20Q15 -18 16 -12L22 -26L30 -25L28 -21L24 -20L18 -4V0H15V-8H-16V0Z" /><path d="M-14 -20h22v6h-22z" fill={C.pink} /></g></>,
+  fairy: <><Sky c={['#4DA9C4', '#86C9D8', '#C2E5EA']} /><Peak x={70} y={196} w={200} h={100} c={C.lilac} d={C.violet} /><Peak x={214} y={210} w={340} h={196} snow={0.6} /><Peak x={360} y={200} w={170} h={96} c={C.lilac} d={C.violet} /><Hill y={178} c={C.pea} />{[14, 36, 58, 82, 300, 324, 346, 370, 392].map((x, i) => <Pine key={x} x={x} y={190 + (i % 3) * 4} h={46 + (i % 3) * 12} c={i % 2 ? '#0F6E5A' : C.ink} />)}
+    <Hill y={200} c={C.lime} flip={-1} a={12} /><Cabin x={130} y={226} s={1.2} /><Cabin x={206} y={214} s={0.9} c={C.sand} /><Cabin x={272} y={232} s={1.3} />{[40, 84, 170, 226, 330, 368].map((x, i) => <circle key={x} cx={x} cy={242 - (i % 2) * 10} r="4" fill={i % 2 ? C.pink : C.white} />)}</>,
+  swat: <><Sky c={['#F9C5D6', '#FBDDE4', '#FDF0F0']} /><Sun x={84} y={62} r={22} a={C.pink} b={C.rose} /><Peak x={290} y={180} w={210} h={126} c={C.lilac} d={C.violet} /><Peak x={170} y={180} w={170} h={86} c={C.lilac} d={C.violet} /><Hill y={150} c={C.teal} a={26} /><Hill y={176} c={C.leaf} a={24} flip={-1} />
+    <path d="M214 150C170 178 268 196 206 218S150 244 150 260H292C292 236 262 232 276 210S236 176 222 150Z" fill={C.sky} /><path d="M222 172q10 8 16 18M214 226q-8 10 -8 22" stroke={C.white} strokeWidth="3" fill="none" strokeLinecap="round" />{[20, 46, 74, 104, 310, 338, 364, 388].map((x, i) => <Pine key={x} x={x} y={214 + (i % 3) * 14} h={50 + (i % 3) * 14} c={i % 2 ? C.pea : C.ink} />)}<Cabin x={136} y={206} s={0.9} /><Cabin x={318} y={196} s={0.75} c={C.sand} /></>,
+  naran: <><Sky c={['#5B4BA8', '#8D7CC8', '#D9A6CF']} /><circle cx="318" cy="52" r="20" fill={C.white} /><Peak x={64} y={170} w={210} h={118} c={C.teal} d={C.pea} /><Peak x={208} y={172} w={220} h={150} c="#3C56A6" d={C.ink} /><Peak x={350} y={170} w={200} h={106} c={C.teal} d={C.pea} />
+    <rect y="166" width="400" height="94" fill="#2C9FB0" /><path d="M118 166L208 236L296 166Z" fill={C.ink} opacity=".28" /><Waves y={196} n={4} /><Boat x={128} y={214} s={1.3} /><Boat x={300} y={190} s={0.75} /><path d="M0 260V226Q40 214 74 240T130 260ZM400 260V220Q360 222 336 260Z" fill={C.leaf} />{[20, 48, 372, 390].map((x, i) => <circle key={x} cx={x} cy={238 + (i % 2) * 8} r="5" fill={i % 2 ? C.gold : C.pink} />)}</>,
+  neelum: <><Sky c={['#FFD166', '#FFE09A', '#FFF0CC']} /><Sun x={200} y={74} r={24} a={C.orange} b={C.pink} /><path d="M0 60L70 96L120 90L200 176H0Z" fill={C.teal} /><path d="M400 40L330 84L276 96L196 180H400Z" fill={C.pea} /><path d="M0 116Q90 120 168 190L120 260H0Z" fill={C.leaf} /><path d="M400 110Q310 120 236 190L300 260H400Z" fill="#1B6F52" /><path d="M196 172C176 200 226 214 176 260H270C290 220 214 206 212 172Z" fill="#35B6B4" /><path d="M206 200q12 12 14 26M228 236q4 8 0 18" stroke={C.white} strokeWidth="3" fill="none" strokeLinecap="round" />
+    <Cabin x={60} y={176} s={0.95} /><Cabin x={106} y={214} s={1.2} c={C.sand} /><Cabin x={326} y={168} s={0.95} c={C.sand} /><Cabin x={352} y={222} s={1.3} />{[18, 32, 300, 384, 280].map((x, i) => <Pine key={x} x={x} y={i < 2 ? 160 : 190} h={44} c={C.ink} />)}</>,
+  lahore: <><Sky c={['#F26B21', '#F8964A', '#FCC27C']} /><Sun x={200} y={92} r={46} a={C.gold} b="#FFD873" /><Minaret x={48} y={214} h={138} c={C.pink} /><Minaret x={352} y={214} h={138} c={C.pink} /><Dome x={200} y={136} r={40} /><Dome x={124} y={150} r={27} /><Dome x={276} y={150} r={27} /><rect x="84" y="150" width="232" height="64" fill={C.pink} /><path d="M84 152H316" stroke={C.gold} strokeWidth="5" /><Arches x={92} y={214} n={3} w={26} h={46} c={C.ink} /><Arches x={230} y={214} n={3} w={26} h={46} c={C.ink} /><path d="M174 214V152q26 -26 52 0V214Z" fill={C.white} /><path d="M184 214V166q16 -20 32 0V214Z" fill={C.pea} /><rect y="212" width="400" height="48" fill={C.sand} /><path d="M176 260L190 212H210L224 260Z" fill={C.teal} /><path d="M200 218v36" stroke={C.white} strokeWidth="3" strokeDasharray="6 5" />{[20, 128, 272, 380].map(x => <Poplar key={x} x={x} y={238} h={44} c={C.leaf} />)}</>,
+  coast: <><Sky c={['#F4709F', '#F9A38D', '#FDD0A2']} /><Sun x={130} y={128} r={32} a={C.gold} b={C.white} /><rect y="132" width="400" height="80" fill={C.teal} /><path d="M98 140h64M108 152h44M116 164h28" stroke={C.gold} strokeWidth="4" strokeLinecap="round" /><Waves y={176} n={2} /><path d="M400 60L372 66L360 100L338 92L322 128L296 122L276 160L250 172L400 214Z" fill="#C9763B" /><path d="M400 100L374 108L352 148L322 150L300 186L400 214Z" fill="#8E3F4C" /><path d="M0 214Q90 194 190 206T400 190V260H0Z" fill={C.sand} /><path d="M0 218Q90 198 190 210T400 194" stroke={C.white} strokeWidth="5" fill="none" />
+    <g transform="translate(96 240)"><path d="M-34 0L0 -40L34 0Z" fill={C.pink} /><path d="M0 -40L-10 0H10Z" fill={C.ink} /><path d="M-34 0L0 -40L34 0" stroke={C.gold} strokeWidth="3" fill="none" /></g><g transform="translate(176 246) scale(.8)"><path d="M-34 0L0 -40L34 0Z" fill={C.pea} /><path d="M0 -40L-10 0H10Z" fill={C.gold} /></g><path d="M226 248q5 -14 0 -20q14 8 10 20z" fill={C.orange} /></>,
+  istanbul: <><Sky c={['#0C8A8F', '#5CB8B5', '#BFE6EA']} /><circle cx="322" cy="56" r="22" fill={C.gold} /><circle cx="331" cy="51" r="18" fill="#0C8A8F" /><g fill={C.lilac}><rect x="0" y="140" width="50" height="50" /><rect x="54" y="152" width="40" height="38" /><rect x="306" y="146" width="44" height="44" /><rect x="354" y="132" width="50" height="58" /></g>{[96, 132, 268, 304].map((x, i) => <Minaret key={x} x={x} y={180} h={i % 3 ? 118 : 96} t={C.pink} />)}<Dome x={200} y={128} r={46} c={C.white} d={C.pink} /><Dome x={152} y={150} r={22} d={C.pink} /><Dome x={248} y={150} r={22} d={C.pink} /><rect x="120" y="148" width="160" height="38" fill={C.white} /><Arches x={126} y={186} n={8} w={18.5} h={28} c={C.ink} /><rect y="182" width="400" height="78" fill={C.ink} /><Waves y={202} n={4} c={C.sky} />
+    <g transform="translate(216 226)"><path d="M-64 -8H64L52 14H-54Z" fill={C.pink} /><rect x="-44" y="-26" width="82" height="18" fill={C.white} /><rect x="-30" y="-40" width="44" height="14" fill={C.white} /><rect x="-4" y="-56" width="12" height="18" fill={C.gold} />{[-38, -24, -10, 4, 18].map(x => <rect key={x} x={x} y="-21" width="8" height="7" fill={C.teal} />)}</g></>,
+  baku: <><Sky c={['#1D1F5A', '#4A3C93', '#B0568F']} />{[[40, 40], [96, 24], [150, 56], [250, 30], [330, 48], [376, 22]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.5" fill={C.gold} />)}{[[258, 1, C.orange], [300, 1.2, C.gold], [342, 0.95, C.pink]].map(([x, s, c]) => <g key={x as number} transform={`translate(${x} 184) scale(${s})`}><path d="M-18 0C-24 -50 -14 -78 6 -112C12 -78 24 -46 18 0Z" fill={c as string} /><path d="M-8 0C-12 -40 -4 -62 5 -86C8 -60 12 -34 8 0Z" fill={C.white} opacity=".35" /></g>)}
+    <rect y="176" width="400" height="84" fill={C.teal} /><g fill={C.sand}><path d="M56 206V104q26 -14 52 0V206Z" /><rect x="0" y="162" width="230" height="44" />{Array.from({ length: 12 }, (_, i) => <rect key={i} x={i * 20} y="152" width="11" height="12" />)}</g><path d="M56 120q26 -12 52 0M56 138q26 -12 52 0M56 156q26 -12 52 0" stroke="#C9763B" strokeWidth="4" fill="none" /><Arches x={128} y={206} n={3} w={28} h={34} c={C.ink} /><rect x="76" y="176" width="12" height="30" fill={C.ink} /><Waves y={222} n={3} /></>,
+}
+export const Scene = ({ kind, className = '' }: { kind: SceneKind; className?: string }) =>
+  <svg className={'scene ' + className} viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{scenes[kind]}</svg>
+
+const Flower = ({ x, y, r, a = C.pink, b = C.gold }: { x: number; y: number; r: number; a?: string; b?: string }) =>
+  <g>{Array.from({ length: 8 }, (_, i) => <ellipse key={i} cx={x} cy={y - r * 0.62} rx={r * 0.24} ry={r * 0.4} fill={a} transform={`rotate(${i * 45} ${x} ${y})`} />)}<circle cx={x} cy={y} r={r * 0.3} fill={b} /></g>
+const Wheel = ({ x }: { x: number }) => <g className="wheel" style={{ transformOrigin: `${x}px 252px` }}><circle cx={x} cy="252" r="24" fill="#14163F" /><circle cx={x} cy="252" r="16" fill={C.gold} />{Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${x} 252l-4 -14h8z`} fill={C.pink} transform={`rotate(${i * 60} ${x} 252)`} />)}<circle cx={x} cy="252" r="4" fill={C.white} /></g>
+
+/** The painted truck on the first screen. */
+export const Truck = () => (
+  <svg viewBox="0 0 400 290" className="truck" aria-hidden="true">
+    <g className="truck-body">
+      <rect x="20" y="222" width="350" height="16" fill={C.ink} />
+      <rect x="24" y="76" width="222" height="148" fill={C.pink} />
+      <path d="M24 76H246V88H24zM24 212H246V224H24z" fill={C.gold} />
+      {Array.from({ length: 14 }, (_, i) => <circle key={i} cx={32 + i * 15.9} cy="82" r="3.4" fill={i % 2 ? C.pea : C.white} />)}
+      {Array.from({ length: 14 }, (_, i) => <circle key={i} cx={32 + i * 15.9} cy="218" r="3.4" fill={i % 2 ? C.pea : C.white} />)}
+      {[0, 1, 2].map(i => <g key={i} transform={`translate(${32 + i * 70} 96)`}><path d="M0 108V36C0 20 12 22 16 14C22 4 27 6 33 0C39 6 44 4 50 14C54 22 66 20 66 36V108Z" fill={C.gold} />
+        <svg x="4" y="6" width="58" height="99" viewBox="0 0 58 99"><clipPath id={'p' + i}><path d="M0 99V31C0 18 10 19 13 12C18 3 23 5 29 0C35 5 40 3 45 12C48 19 58 18 58 31V99Z" /></clipPath><g clipPath={`url(#p${i})`}><svg width="58" height="99" viewBox={['130 0 152 260', '60 0 152 260', '130 0 152 260'][i]} preserveAspectRatio="xMidYMid slice">{scenes[(['hunza', 'naran', 'lahore'] as const)[i]]}</svg></g></svg></g>)}
+      {/* crown over the cab */}
+      <path d="M246 76H376C388 58 384 36 366 26C350 18 338 30 322 20C304 8 286 22 268 22C254 22 246 34 246 46Z" fill={C.pea} /><path d="M246 76H376C388 58 384 36 366 26C350 18 338 30 322 20C304 8 286 22 268 22C254 22 246 34 246 46Z" fill="none" stroke={C.gold} strokeWidth="4" />
+      <Flower x={276} y={50} r={17} /><Flower x={314} y={48} r={21} a={C.white} b={C.orange} /><Flower x={352} y={52} r={17} />
+      <path d="M246 80H362L372 150V224H246Z" fill={C.orange} /><path d="M296 94H350L358 146H296Z" fill={C.sky} /><path d="M304 100h16l-14 38h-2z" fill={C.white} opacity=".7" /><rect x="254" y="94" width="34" height="52" fill={C.sky} /><path d="M254 146V94h34v52z" fill="none" stroke={C.gold} strokeWidth="4" /><path d="M296 94H350L358 146H296Z" fill="none" stroke={C.gold} strokeWidth="4" />
+      <rect x="246" y="152" width="126" height="8" fill={C.gold} /><Flower x={276} y={188} r={19} a={C.white} b={C.pink} /><Flower x={316} y={188} r={19} a={C.gold} b={C.pea} /><circle cx="360" cy="188" r="9" fill={C.white} stroke={C.gold} strokeWidth="4" />
+      {Array.from({ length: 11 }, (_, i) => <g key={i} className="chain"><path d={`M${254 + i * 11.6} 224v14`} stroke={C.white} strokeWidth="1.6" /><circle cx={254 + i * 11.6} cy="240" r="3" fill={C.gold} /></g>)}
+      {Array.from({ length: 19 }, (_, i) => <g key={i} className="chain"><path d={`M${30 + i * 11.6} 224v14`} stroke={C.white} strokeWidth="1.6" /><circle cx={30 + i * 11.6} cy="240" r="3" fill={C.gold} /></g>)}
+    </g>
+    <Wheel x={78} /><Wheel x={132} /><Wheel x={322} />
+  </svg>)
+export const ArchDefs = () => <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.34C0 .2 .15 .23 .2 .15C.26 .06 .4 .08 .5 0C.6 .08 .74 .06 .8 .15C.85 .23 1 .2 1 .34V1Z" /></clipPath></svg>
+=====FILE src/ui.tsx
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { ArrowLeft, Star, X, Minus, Plus } from 'lucide-react'
+
+export const go = (path: string, replace = false) => { if (replace) location.replace('#' + path); else location.hash = path }
+export function useRoute() {
+  const read = () => location.hash.replace(/^#/, '') || '/'
+  const [r, setR] = useState(read)
+  useEffect(() => { const f = () => { setR(read()); window.scrollTo(0, 0) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
+  return r.split('/').slice(1)
+}
+let say: (m: string) => void = () => {}
+export const toast = (m: string) => say(m)
+export function Toaster() {
+  const [m, setM] = useState<{ t: string; n: number } | null>(null)
+  useEffect(() => { say = t => setM({ t, n: Date.now() }) }, [])
+  useEffect(() => { if (m) { const t = setTimeout(() => setM(null), 3200); return () => clearTimeout(t) } }, [m])
+  return <div className="toast-slot" role="status">{m && <div className="toast" key={m.n}>{m.t}</div>}</div>
+}
+export function Header({ title, sub, back, children }: { title: string; sub?: ReactNode; back?: string; children?: ReactNode }) {
+  return <header className="head"><div className="head-in">
+    <div className="head-row">{back && <a className="round" href={'#' + back} aria-label="Back"><ArrowLeft size={22} /></a>}<div><h1>{title}</h1>{sub && <p>{sub}</p>}</div></div>{children}</div></header>
+}
+export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => { ref.current?.showModal() }, [])
+  return <dialog ref={ref} className="sheet" aria-label={title} onCancel={e => { e.preventDefault(); onClose() }} onClick={e => { if (e.target === ref.current) onClose() }}>
+    <div className="sheet-in"><div className="sheet-top"><h2>{title}</h2><button className="round plain" onClick={onClose} aria-label="Close"><X size={22} /></button></div>{children}</div></dialog>
+}
+export const Rating = ({ n, count }: { n: number; count?: number }) =>
+  <span className="rating"><Star size={15} fill="currentColor" strokeWidth={0} aria-hidden /> <b>{n.toFixed(1)}</b>{count !== undefined && <span className="soft"> ({count})</span>}</span>
+const tones = ['#D6246E', '#005A63', '#5B4BA8', '#B3470B', '#1B6F52', '#1D1F5A']
+export const Avatar = ({ name, id, size = 32 }: { name: string; id: string; size?: number }) =>
+  <span className="avatar" title={name} style={{ width: size, height: size, fontSize: size * 0.42, background: tones[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % tones.length] }} aria-hidden>{[...name.trim()][0]?.toUpperCase()}</span>
+export function Stepper({ value, min, max, onChange, label }: { value: number; min: number; max: number; onChange: (n: number) => void; label: string }) {
+  return <div className="stepper" role="group" aria-label={label}><button type="button" disabled={value <= min} onClick={() => onChange(value - 1)} aria-label="One fewer"><Minus size={18} /></button><output>{value}</output><button type="button" disabled={value >= max} onClick={() => onChange(value + 1)} aria-label="One more"><Plus size={18} /></button></div>
+}
+export const Empty = ({ title, text, children }: { title: string; text: string; children?: ReactNode }) => <div className="empty"><h2>{title}</h2><p>{text}</p>{children}</div>
+=====FILE src/App.tsx
+import { useEffect, useState } from 'react'
+import { Compass, Map, User } from 'lucide-react'
+import { ArchDefs, Truck } from './Scene'
+import { set, uid, useStore } from './store'
+import { Toaster, useRoute } from './ui'
+import { Compare, Explore, PackagePage, Results } from './Explore'
+import { Join, TripPage, Trips } from './Trips'
+import { Desk, You } from './You'
+
+export default function App() {
+  const s = useStore()
+  const [page, a, b] = useRoute()
+  const [leaving, setLeaving] = useState(false)
+  useEffect(() => { document.title = 'Musafir: plan and book group trips' }, [])
+  let body
+  if (!s.me || leaving) body = <Welcome joining={page === 'join'} leaving={leaving} start={name => {
+    set(() => ({ me: { id: uid(), name } }))
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { setLeaving(true); setTimeout(() => setLeaving(false), 900) }
+  }} />
+  else if (page === 'results') body = <Results />
+  else if (page === 'package') body = <PackagePage id={a} />
+  else if (page === 'compare') body = <Compare />
+  else if (page === 'trips') body = <Trips />
+  else if (page === 'trip') body = <TripPage key={a} id={a} tab={b || 'options'} />
+  else if (page === 'join') body = <Join key={a} id={a} />
+  else if (page === 'you') body = <You />
+  else if (page === 'desk') body = <Desk />
+  else body = <Explore />
+  const tab = ['trips', 'trip', 'join'].includes(page) ? 1 : ['you', 'desk'].includes(page) ? 2 : 0
+  return <><ArchDefs /><div className="app">{body}
+    {s.me && !leaving && <nav className="tabs" aria-label="Main">{([['/', 'Explore', Compass], ['/trips', 'Trips', Map], ['/you', 'You', User]] as const).map(([href, label, Icon], i) =>
+      <a key={href} href={'#' + href} aria-current={tab === i ? 'page' : undefined}><Icon size={23} /><span>{label}</span></a>)}</nav>}
+    <Toaster /></div></>
+}
+
+function Welcome({ start, leaving, joining }: { start: (n: string) => void; leaving: boolean; joining: boolean }) {
+  const [name, setName] = useState('')
+  return <main className={'welcome' + (leaving ? ' leaving' : '')}>
+    <div className="mark"><span lang="ur" dir="rtl">مسافر</span><h1>Musafir</h1><p>{joining ? 'Your group is waiting. Add your name to join the trip.' : 'Pick a trip together, book it, and split the cost.'}</p></div>
+    <div className="road"><Truck /></div>
+    <form onSubmit={e => { e.preventDefault(); if (name.trim()) start(name.trim()) }}>
+      <label htmlFor="name">Your name</label>
+      <input id="name" value={name} onChange={e => setName(e.target.value)} maxLength={24} autoComplete="given-name" placeholder="What your group calls you" required />
+      <button className="btn">{joining ? 'Continue' : 'Start planning'}</button>
+    </form></main>
+}
+=====FILE src/Explore.tsx
+import { useState } from 'react'
+import { AlertTriangle, BedDouble, Bus, CalendarDays, Check, ChevronRight, MapPin, Scale, Search as SearchIcon, SlidersHorizontal, Users, Utensils, X } from 'lucide-react'
+import { destinations, getAgency, getDest, getPkg, itinerary, packages, type Package } from './data'
+import { addDays, fit, fmtDate, iso, nightsBetween, plural, rs, search, view, type Fit, type Kind, type Sort } from './logic'
+import { Scene } from './Scene'
+import { createTrip, get, patch, set, useStore, whoAmI } from './store'
+import { Empty, go, Header, Rating, Sheet, Stepper, toast } from './ui'
+
+export const kinds: [Kind, string][] = [['solo', 'Solo'], ['family', 'Family'], ['friends', 'Friends'], ['colleagues', 'Colleagues']]
+const setSearch = (p: Partial<ReturnType<typeof get>['search']>) => set(s => ({ search: { ...s.search, ...p } }))
+
+export function Explore() {
+  const { me, search: q } = useStore()
+  const [pick, setPick] = useState(false)
+  const nights = nightsBetween(q.start, q.end)
+  const month = new Date().getMonth()
+  const now = destinations.filter(d => d.months.includes(month)), later = destinations.filter(d => !d.months.includes(month))
+  const card = (d: typeof destinations[number]) => {
+    const from = Math.min(...packages.filter(p => p.dest === d.id).map(p => p.price))
+    return <button key={d.id} className="place" onClick={() => { setSearch({ dest: d.id }); go('/results') }}><span className="arch"><Scene kind={d.id} /></span><strong>{d.name}</strong><span>from {rs(from)}</span></button>
+  }
+  return <><Header title={`Where to, ${me!.name}?`}>
+    <form className="search" onSubmit={e => { e.preventDefault(); go('/results') }}>
+      <button type="button" className="field wide" onClick={() => setPick(true)}><MapPin size={20} /><span><small>Destination</small>{getDest(q.dest)?.name ?? 'Anywhere'}</span><ChevronRight size={18} /></button>
+      <label className="field"><span><small>Leave</small><input type="date" value={q.start} min={iso(new Date())} required onChange={e => { const v = e.target.value; if (v) setSearch({ start: v, end: q.end > v ? q.end : addDays(v, Math.max(1, nights)) }) }} /></span></label>
+      <label className="field"><span><small>Return, {plural(nights, 'night')}</small><input type="date" value={q.end} min={addDays(q.start, 1)} required onChange={e => e.target.value > q.start && setSearch({ end: e.target.value })} /></span></label>
+      <div className="seg wide" role="radiogroup" aria-label="Who is going">{kinds.map(([k, l]) => <button type="button" role="radio" aria-checked={q.kind === k} key={k} onClick={() => setSearch({ kind: k, people: k === 'solo' ? 1 : Math.max(2, q.people) })}>{l}</button>)}</div>
+      {q.kind !== 'solo' && <div className="field wide row"><span>Travellers</span><Stepper label="Travellers" value={q.people} min={2} max={30} onChange={people => setSearch({ people })} /></div>}
+      <label className="field wide budget"><span className="row"><span>Budget per person</span><b>{rs(q.budget)}</b></span><input type="range" min={15000} max={350000} step={5000} value={q.budget} onChange={e => setSearch({ budget: +e.target.value })} style={{ '--p': ((q.budget - 15000) / 3350) + '%' } as any} /></label>
+      <button className="btn wide"><SearchIcon size={20} /> Find packages</button>
+    </form></Header>
+    <main className="page"><h2>Good to visit this month</h2><div className="places">{now.map(card)}</div>
+      {later.length > 0 && <><h2>Plan ahead for warmer months</h2><div className="places">{later.map(card)}</div></>}
+      <p className="note">Musafir is a student project. The agencies, prices, ratings and reviews are samples.</p></main>
+    {pick && <DestPicker onClose={() => setPick(false)} />}</>
+}
+
+function DestPicker({ onClose }: { onClose: () => void }) {
+  const [t, setT] = useState('')
+  const hit = destinations.filter(d => (d.name + ' ' + d.region + ' ' + d.line).toLowerCase().includes(t.trim().toLowerCase()))
+  const choose = (dest: string) => { setSearch({ dest }); onClose() }
+  return <Sheet title="Destination" onClose={onClose}><input className="input" type="search" placeholder="Search a place or region" aria-label="Search a place or region" value={t} onChange={e => setT(e.target.value)} />
+    <div className="menu">{!t && <button onClick={() => choose('')}><span className="thumb any"><MapPin size={22} /></span><span><strong>Anywhere</strong><small>Show every destination</small></span></button>}
+      {hit.map(d => <button key={d.id} onClick={() => choose(d.id)}><span className="thumb"><Scene kind={d.id} /></span><span><strong>{d.name}</strong><small>{d.region}</small></span></button>)}
+      {!hit.length && <p className="soft pad">No packages for “{t}” yet. Try Hunza, Swat or Istanbul.</p>}</div></Sheet>
+}
+
+export const warnings = (f: Fit, start: string) => [
+  f.offSeason && `${f.offSeason} in ${new Date(start + 'T12:00').toLocaleDateString('en-GB', { month: 'long' })}`,
+  f.over && `${rs(f.over)} over budget per person`,
+  f.extraNights && `Needs ${plural(f.extraNights, 'more night')}`,
+  f.tooMany && `Takes up to ${f.pkg.maxGroup} people`,
+].filter(Boolean) as string[]
+
+const toggleCompare = (id: string) => {
+  const c = get().compare
+  if (c.includes(id)) set(() => ({ compare: c.filter(x => x !== id) }))
+  else if (c.length === 3) toast('You can compare up to 3 packages')
+  else set(() => ({ compare: [...c, id] }))
+}
+
+export function Results() {
+  const { search: q, compare } = useStore()
+  const [sort, setSort] = useState<Sort>('match')
+  const [only, setOnly] = useState(false)
+  const all = search(q, sort, false), list = only ? all.filter(f => !warnings(f, q.start).length) : all
+  return <><Header back="/" title={getDest(q.dest)?.name ?? 'Anywhere'} sub={`${fmtDate(q.start)} to ${fmtDate(q.end)}, ${plural(q.people, 'person')}, up to ${rs(q.budget)} each`} />
+    <main className={'page' + (compare.length ? ' has-bar' : '')}>
+      <div className="filters"><SlidersHorizontal size={18} aria-hidden />{([['match', 'Best match'], ['price', 'Lowest price'], ['rating', 'Top rated']] as const).map(([k, l]) => <button key={k} className="chip" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}<button className="chip" aria-pressed={only} onClick={() => setOnly(!only)}>Fits my plan</button></div>
+      {!list.length ? <Empty title="Nothing fits all of that" text="Turn off “Fits my plan”, raise the budget, or give the trip more nights."><button className="btn" onClick={() => setOnly(false)}>Show all {all.length} packages</button></Empty>
+        : <ul className="results">{list.map(f => { const w = warnings(f, q.start), on = compare.includes(f.pkg.id); return <li key={f.pkg.id}>
+          <a href={`#/package/${f.pkg.id}`}><span className="arch"><Scene kind={f.pkg.dest} /></span><span className="r-main"><strong>{f.pkg.title}</strong><span className="soft">{getAgency(f.pkg.agency).name}</span><span className="soft">{plural(f.pkg.nights, 'night')}, {f.pkg.travel.toLowerCase()}</span><Rating n={f.pkg.rating} count={f.pkg.ratings} /></span></a>
+          <div className="r-foot"><span><b className="price">{rs(f.pkg.price)}</b> <span className="soft">each</span></span><button className="chip" aria-pressed={on} onClick={() => toggleCompare(f.pkg.id)}>{on ? <Check size={16} /> : <Scale size={16} />} {on ? 'Comparing' : 'Compare'}</button></div>
+          {w.length > 0 ? <p className="warn"><AlertTriangle size={16} aria-hidden /> <span>{w.join('. ')}.</span></p> : <p className="ok"><Check size={16} aria-hidden /> Fits your dates and budget.</p>}</li> })}</ul>}
+    </main>
+    {compare.length > 0 && <div className="bar"><button className="link" onClick={() => set(() => ({ compare: [] }))}>Clear</button>{compare.length > 1 ? <a className="btn" href="#/compare">Compare {compare.length} packages</a> : <span>Pick one more to compare</span>}</div>}</>
+}
+
+export function PackagePage({ id }: { id: string }) {
+  const { search: q } = useStore()
+  const [add, setAdd] = useState(false)
+  const p = getPkg(id)
+  if (!p) return <main className="page"><Empty title="Package not found" text="It may have been renamed."><a className="btn" href="#/">Explore trips</a></Empty></main>
+  const d = getDest(p.dest)!, a = getAgency(p.agency), f = fit(p, q), w = warnings(f, q.start)
+  return <><div className="hero"><Scene kind={p.dest} /><button className="round" onClick={() => history.length > 1 ? history.back() : go('/results')} aria-label="Back"><X size={22} /></button></div>
+    <main className="page has-bar detail"><h1>{p.title}</h1><p className="soft">{d.name}, {d.region}</p><Rating n={p.rating} count={p.ratings} />
+      {w.map(x => <p className="warn" key={x}><AlertTriangle size={16} aria-hidden /> {x}.</p>)}
+      <ul className="facts"><li><CalendarDays />{plural(p.nights, 'night')}. Season: {d.season}</li><li><Bus />{p.travel}</li><li><BedDouble />{p.stay}</li><li><Utensils />{p.meals}</li><li><Users />Up to {p.maxGroup} people</li></ul>
+      <h2>Day by day</h2><ol className="days">{itinerary(p).map((x, i) => <li key={i}><b>Day {i + 1}</b><span>{x}</span></li>)}</ol>
+      <h2>What the price covers</h2><ul className="covers">{p.includes.map(x => <li key={x}><Check size={18} aria-label="Included" />{x}</li>)}{p.excludes.map(x => <li key={x} className="no"><X size={18} aria-label="Not included" />{x}</li>)}</ul>
+      <h2>Run by {a.name}</h2><p>Based in {a.city} since {a.since}. {a.reply}.</p>
+      <h2>Reviews</h2>{d.reviews.map(r => <blockquote key={r.by}><p>{r.text}</p><footer>{r.by} gave {r.stars} out of 5</footer></blockquote>)}
+      <p className="note">Sample agency and sample reviews, written for this student project.</p></main>
+    <div className="bar"><span><b className="price">{rs(f.total)}</b><br /><small>for {plural(q.people, 'person')}, {rs(p.price)} each</small></span><button className="btn" onClick={() => setAdd(true)}>Add to a trip</button></div>
+    {add && <AddSheet p={p} onClose={() => setAdd(false)} />}</>
+}
+
+function AddSheet({ p, onClose }: { p: Package; onClose: () => void }) {
+  const { search: q, trips } = useStore()
+  const dest = getDest(p.dest)!
+  const open = Object.values(trips).filter(t => !view(t).request && !view(t).chosen)
+  const [name, setName] = useState(`${dest.name} ${{ solo: 'solo trip', family: 'with family', friends: 'with friends', colleagues: 'with the office' }[q.kind]}`)
+  const put = (id: string) => {
+    const t = get().trips[id]
+    if (t.fields['o:' + p.id]) toast('Already in this trip')
+    else { patch(id, { ['o:' + p.id]: { by: whoAmI(t), at: Date.now() } }); toast('Added to ' + t.fields.meta.name) }
+    onClose(); go(`/trip/${id}/options`)
+  }
+  return <Sheet title="Add to a trip" onClose={onClose}>
+    {open.length > 0 && <div className="menu">{open.map(t => { const v = view(t); return <button key={t.id} onClick={() => put(t.id)}><span className="thumb"><Scene kind={(getPkg(v.options[0]?.id) ?? p).dest} /></span><span><strong>{v.meta.name}</strong><small>{fmtDate(v.meta.start)} to {fmtDate(v.meta.end)}, {plural(v.options.length, 'option')}</small></span></button> })}</div>}
+    <form className="stack" onSubmit={e => { e.preventDefault(); if (name.trim()) put(createTrip({ ...q, name: name.trim() })) }}><label>{open.length ? 'Or start a new trip' : 'Trip name'}<input className="input" value={name} onChange={e => setName(e.target.value)} maxLength={40} required /></label><button className="btn">Create trip</button></form></Sheet>
+}
+
+export function Compare() {
+  const { compare, search: q } = useStore()
+  const ps = compare.map(getPkg).filter(Boolean) as Package[]
+  if (ps.length < 2) return <><Header back="/results" title="Compare" /><main className="page"><Empty title="Pick at least two packages" text="Tap Compare on the packages you like and they will line up here."><a className="btn" href="#/results">Back to packages</a></Empty></main></>
+  const low = Math.min(...ps.map(p => p.price)), top = Math.max(...ps.map(p => p.rating))
+  const rows: [string, (p: Package) => React.ReactNode][] = [
+    ['Price each', p => <><b>{rs(p.price)}</b>{p.price === low && <em>Lowest</em>}</>], [`Total for ${q.people}`, p => rs(p.price * q.people)],
+    ['Rating', p => <><Rating n={p.rating} />{p.rating === top && <em>Highest</em>}</>], ['Nights', p => p.nights], ['Travel', p => p.travel], ['Stay', p => p.stay], ['Meals', p => p.meals],
+    ['Not included', p => p.excludes.join(', ')], ['Watch out', p => warnings(fit(p, q), q.start).join('. ') || 'Fits your plan'], ['Agency', p => getAgency(p.agency).name]]
+  return <><Header back="/results" title="Compare" /><main className="page"><div className="table"><table><thead><tr><td />{ps.map(p => <th scope="col" key={p.id}><a href={'#/package/' + p.id}><span className="arch"><Scene kind={p.dest} /></span>{p.title}</a><button className="link" onClick={() => toggleCompare(p.id)}>Remove</button></th>)}</tr></thead>
+    <tbody>{rows.map(([l, fn]) => <tr key={l}><th scope="row">{l}</th>{ps.map(p => <td key={p.id}>{fn(p)}</td>)}</tr>)}</tbody></table></div></main></>
+}
+=====FILE src/Trips.tsx
+import { useEffect, useState } from 'react'
+import { Check, Copy, Plus, Send, Share2, Trash2, WifiOff } from 'lucide-react'
+import { getAgency, getPkg } from './data'
+import { balances, fmtDate, plural, rs, settle, tally, view, type Expense, type Fields, type Trip, type View } from './logic'
+import { Scene } from './Scene'
+import { get, join, patch, peek, pull, removeTrip, share, uid, useStore, whoAmI } from './store'
+import { Avatar, Empty, go, Header, Sheet, Stepper, toast } from './ui'
+
+const status = (v: View) => v.request ? { sent: 'Waiting for the agency', confirmed: 'Booking confirmed', declined: 'Agency declined' }[v.request.status]
+  : v.chosen ? 'Ready to request' : v.members.length < 2 ? plural(v.options.length, 'option') + ' saved' : `${tally(v).cast} of ${v.members.length} voted`
+
+export function Trips() {
+  const { trips } = useStore()
+  const list = Object.values(trips).map(t => ({ t, v: view(t) })).sort((a, b) => a.v.meta.start.localeCompare(b.v.meta.start))
+  return <><Header title="Your trips" /><main className="page">{!list.length ? <Empty title="No trips yet" text="Find a package you like and add it to a trip. Then invite your group to vote."><a className="btn" href="#/">Find a package</a></Empty>
+    : <ul className="trips">{list.map(({ t, v }) => <li key={t.id}><a href={`#/trip/${t.id}/options`}><Scene kind={(getPkg(v.chosen) ?? getPkg(v.options[0]?.id))?.dest ?? 'hunza'} /><div><strong>{v.meta.name}</strong><span>{fmtDate(v.meta.start)} to {fmtDate(v.meta.end)}</span><span className="trip-foot"><b className={'state ' + (v.request?.status ?? '')}>{status(v)}</b><span className="faces">{v.members.slice(0, 5).map(m => <Avatar key={m.id} {...m} size={28} />)}</span></span></div></a></li>)}</ul>}</main></>
+}
+
+export function TripPage({ id, tab }: { id: string; tab: string }) {
+  const { trips } = useStore()
+  const t = trips[id]
+  const [online, setOnline] = useState(true)
+  useEffect(() => {
+    if (!t?.shared) return
+    let live = true, timer = 0
+    const loop = async () => { if (!document.hidden) { const ok = await pull(id); if (live) setOnline(ok) } if (live) timer = window.setTimeout(loop, 4000) }
+    void loop(); return () => { live = false; clearTimeout(timer) }
+  }, [id, t?.shared])
+  if (!t) return <><Header back="/trips" title="Trip not found" /><main className="page"><Empty title="This trip is not on this phone" text="Ask the organiser for the invite link."><a className="btn" href="#/trips">Your trips</a></Empty></main></>
+  const v = view(t), solo = v.members.length < 2
+  const tabs = [['options', solo ? 'Options' : 'Vote'], ['booking', 'Booking'], ['costs', 'Costs'], ['people', 'People']]
+  return <><Header back="/trips" title={v.meta.name} sub={`${fmtDate(v.meta.start)} to ${fmtDate(v.meta.end)}, ${plural(v.request?.people ?? v.meta.people, 'person')}`}>
+    <nav className="subtabs" aria-label="Trip">{tabs.map(([k, l]) => <a key={k} href={`#/trip/${id}/${k}`} aria-current={tab === k ? 'page' : undefined}>{l}</a>)}</nav></Header>
+    <main className="page">{t.shared && !online && <p className="warn"><WifiOff size={16} /> Can’t reach your group. Your changes are saved here and will be sent when you’re back online.</p>}
+      {tab === 'booking' ? <Booking t={t} v={v} /> : tab === 'costs' ? <Costs t={t} v={v} /> : tab === 'people' ? <People t={t} v={v} /> : <Options t={t} v={v} />}</main></>
+}
+
+function Options({ t, v }: { t: Trip; v: View }) {
+  const mine = whoAmI(t), [as, setAs] = useState(mine)
+  const { count, leaders, cast } = tally(v), solo = v.members.length < 2
+  const boss = v.meta.owner === mine, name = (id: string) => v.members.find(m => m.id === id)?.name ?? 'Someone'
+  const choose = (pkg: string) => { patch(t.id, { chosen: pkg }); toast(getPkg(pkg)!.title + ' is the pick'); go(`/trip/${t.id}/booking`) }
+  if (!v.options.length) return <Empty title="Nothing to choose from yet" text="Add two or three packages so your group has a real choice."><a className="btn" href="#/results">Browse packages</a></Empty>
+  const voter = t.shared ? mine : as
+  return <>
+    {v.chosen ? <div className="callout"><p><strong>{getPkg(v.chosen)?.title}</strong> is the pick.</p><a className="btn small" href={`#/trip/${t.id}/booking`}>Go to booking</a>{boss && !v.request && <button className="link" onClick={() => patch(t.id, { chosen: null })}>Reopen the vote</button>}</div>
+      : !solo && <><p className="lead">{cast === v.members.length ? 'Everyone has voted.' : `${cast} of ${v.members.length} have voted.`} {leaders.length > 1 && cast > 1 ? 'It’s a tie.' : leaders.length === 1 ? `${getPkg(leaders[0])?.title} leads.` : ''}</p>
+        {!t.shared && <div className="pass"><span id="as">Pass the phone. Voting as</span><div className="chips" role="group" aria-labelledby="as">{v.members.map(m => <button key={m.id} className="chip" aria-pressed={as === m.id} onClick={() => setAs(m.id)}>{m.name}{v.votes[m.id] && <Check size={15} aria-label="voted" />}</button>)}</div></div>}</>}
+    <ul className="options">{v.options.map(o => { const p = getPkg(o.id); if (!p) return null; const on = v.votes[voter] === o.id; return <li key={o.id} className={v.chosen === o.id ? 'won' : ''}>
+      <a href={'#/package/' + p.id} className="opt-top"><span className="arch"><Scene kind={p.dest} /></span><span><strong>{p.title}</strong><span className="soft">{rs(p.price)} each, {plural(p.nights, 'night')}</span><span className="soft">Added by {name(o.by)}</span></span></a>
+      {!solo && <div className="votes"><div className="meter" role="img" aria-label={plural(count[o.id], 'vote')}><i style={{ width: (count[o.id] / v.members.length) * 100 + '%' }} /></div><span className="faces">{v.members.filter(m => v.votes[m.id] === o.id).map(m => <Avatar key={m.id} {...m} size={26} />)}</span><b>{plural(count[o.id], 'vote')}</b></div>}
+      {!v.chosen && <div className="opt-act">{!solo && <button className={'btn small' + (on ? ' on' : '')} aria-pressed={on} onClick={() => patch(t.id, { ['v:' + voter]: on ? null : o.id })}>{on ? <><Check size={18} /> Voted</> : 'Vote for this'}</button>}
+        {(boss || solo) && <button className={solo ? 'btn small' : 'link'} onClick={() => choose(o.id)}>{solo ? 'Choose this' : 'Make it the pick'}</button>}
+        {(boss || o.by === mine) && <button className="round plain" aria-label={'Remove ' + p.title} onClick={() => { patch(t.id, { ['o:' + o.id]: null }); toast('Removed ' + p.title) }}><Trash2 size={19} /></button>}</div>}</li> })}</ul>
+    {!v.chosen && <a className="btn ghost" href="#/results"><Plus size={20} /> Add another package</a>}
+    {solo && v.meta.kind !== 'solo' && <p className="note">Travelling with others? Add them under <a href={`#/trip/${t.id}/people`}>People</a> and this turns into a vote.</p>}</>
+}
+
+function Booking({ t, v }: { t: Trip; v: View }) {
+  const [people, setPeople] = useState(Math.max(v.meta.people, v.members.length)), [note, setNote] = useState(''), [cost, setCost] = useState(false)
+  const r = v.request, p = getPkg(r?.pkg ?? v.chosen)
+  if (!p) return <Empty title="No package picked yet" text="Once your group settles on one, you can send the booking request from here."><a className="btn" href={`#/trip/${t.id}/options`}>See the options</a></Empty>
+  const a = getAgency(p.agency), n = r?.people ?? people, total = p.price * n, title = p.title
+  const summary = <><div className="ticket"><Scene kind={p.dest} /><div><h2>{p.title}</h2><p className="soft">{a.name}, {a.city}</p><dl><div><dt>Leave</dt><dd>{fmtDate(v.meta.start)}</dd></div><div><dt>Nights</dt><dd>{p.nights}</dd></div><div><dt>People</dt><dd>{n}</dd></div></dl><p className="total"><span>Total</span><b>{rs(total)}</b></p></div></div></>
+  if (r) {
+    const logged = v.expenses.some(e => e.title === title)
+    return <>{summary}<ol className="line"><li className="done"><b>Request sent</b><span>{new Date(r.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span></li>
+      <li className={r.status === 'sent' ? 'now' : r.status === 'confirmed' ? 'done' : 'bad'}><b>{{ sent: 'Waiting for ' + a.name, confirmed: a.name + ' confirmed your booking', declined: a.name + ' can’t take this booking' }[r.status]}</b>{r.status === 'sent' && <span>{a.reply}</span>}</li></ol>
+      {r.note && <p className="soft">Your note: {r.note}</p>}
+      {r.status === 'sent' && <><p className="note">Demo: no real agency receives this. Answer it yourself from the <a href="#/desk">agency desk</a>.</p><button className="btn ghost" onClick={() => { patch(t.id, { req: null }); toast('Request cancelled') }}>Cancel request</button></>}
+      {r.status === 'confirmed' && (logged ? <a className="btn" href={`#/trip/${t.id}/costs`}>See shared costs</a> : <button className="btn" onClick={() => setCost(true)}>Split the {rs(total)}</button>)}
+      {r.status === 'declined' && <button className="btn" onClick={() => { patch(t.id, { req: null, chosen: null }); go(`/trip/${t.id}/options`) }}>Pick another package</button>}
+      {cost && <ExpenseSheet t={t} v={v} start={{ title, amount: total }} onClose={() => setCost(false)} />}</>
+  }
+  return <>{summary}<form className="stack" onSubmit={e => { e.preventDefault(); patch(t.id, { req: { pkg: p.id, people, note: note.trim(), status: 'sent', at: Date.now() } }); toast('Request sent') }}>
+    <div className="row"><span>Travellers</span><Stepper label="Travellers" value={people} min={1} max={p.maxGroup} onChange={setPeople} /></div>
+    <label>Note for the agency (optional)<textarea className="input" rows={3} maxLength={400} value={note} onChange={e => setNote(e.target.value)} placeholder="Room sharing, food needs, pickup point" /></label>
+    {people > p.maxGroup && <p className="warn">This package takes up to {p.maxGroup} people.</p>}
+    <button className="btn" disabled={people > p.maxGroup}><Send size={19} /> Send booking request</button><p className="soft center">You pay nothing now.</p></form></>
+}
+
+function Costs({ t, v }: { t: Trip; v: View }) {
+  const [add, setAdd] = useState(false), mine = whoAmI(t)
+  const b = balances(v), pays = settle(b), my = b[mine] ?? 0, name = (id: string) => id === mine ? 'You' : v.members.find(m => m.id === id)?.name ?? 'Someone'
+  const spent = v.expenses.reduce((s, e) => s + e.amount, 0)
+  const rows = [...v.expenses.map(e => ({ at: e.at, e })), ...v.payments.map(p => ({ at: p.at, p }))].sort((x, y) => y.at - x.at) as { at: number; e?: Expense; p?: View['payments'][number] }[]
+  return <>{!rows.length ? <Empty title="No shared costs yet" text="Add what someone paid, like fuel or dinner, and Musafir works out who owes whom."><button className="btn" onClick={() => setAdd(true)}><Plus size={20} /> Add a cost</button></Empty> : <>
+    <div className="balance"><p>{my > 0 ? 'You get back' : my < 0 ? 'You owe' : 'You’re all square'}</p>{my !== 0 && <strong className={my < 0 ? 'owe' : ''}>{rs(Math.abs(my))}</strong>}<p className="soft">The group has spent {rs(spent)}</p></div>
+    {pays.length > 0 && <><h2>Settle up</h2><ul className="settle">{pays.map(p => <li key={p.from + p.to}><span><b>{name(p.from)}</b> {p.from === mine ? 'pay' : 'pays'} <b>{p.to === mine ? 'you' : name(p.to)}</b><br />{rs(p.amount)}</span><button className="btn small ghost" onClick={() => { patch(t.id, { ['p:' + uid()]: { ...p, at: Date.now() } }); toast('Marked as paid') }}>Mark paid</button></li>)}</ul></>}
+    <div className="row"><h2>Costs</h2><button className="btn small" onClick={() => setAdd(true)}><Plus size={18} /> Add a cost</button></div>
+    <ul className="spend">{rows.map(({ e, p }) => e ? <li key={e.id}><span><b>{e.title}</b><br /><span className="soft">{name(e.by)} paid, split {e.among.length} {e.among.length === 1 ? 'way' : 'ways'}</span></span><b>{rs(e.amount)}</b><button className="round plain" aria-label={'Delete ' + e.title} onClick={() => { patch(t.id, { ['x:' + e.id]: null }); toast('Deleted ' + e.title) }}><Trash2 size={18} /></button></li>
+      : p && <li key={p.id} className="paid"><span>{name(p.from)} paid {p.to === mine ? 'you' : name(p.to)} back</span><b>{rs(p.amount)}</b><button className="round plain" aria-label="Undo this payment" onClick={() => patch(t.id, { ['p:' + p.id]: null })}><Trash2 size={18} /></button></li>)}</ul></>}
+    {add && <ExpenseSheet t={t} v={v} onClose={() => setAdd(false)} />}</>
+}
+
+function ExpenseSheet({ t, v, start, onClose }: { t: Trip; v: View; start?: { title: string; amount: number }; onClose: () => void }) {
+  const [title, setTitle] = useState(start?.title ?? ''), [amount, setAmount] = useState(start ? String(start.amount) : ''), [by, setBy] = useState(whoAmI(t)), [among, setAmong] = useState(v.members.map(m => m.id))
+  const n = Math.round(Number(amount)), ok = title.trim() && n > 0 && n < 1e9 && among.length > 0
+  return <Sheet title="Add a cost" onClose={onClose}><form className="stack" onSubmit={e => { e.preventDefault(); if (!ok) return; patch(t.id, { ['x:' + uid()]: { title: title.trim(), amount: n, by, among, at: Date.now() } }); toast('Cost added'); onClose(); go(`/trip/${t.id}/costs`) }}>
+    <label>What was it for?<input className="input" value={title} onChange={e => setTitle(e.target.value)} maxLength={50} placeholder="Fuel, dinner, jeep" required /></label>
+    <label>Amount in rupees<input className="input" type="number" inputMode="numeric" min={1} step={1} value={amount} onChange={e => setAmount(e.target.value)} placeholder="4500" required /></label>
+    <fieldset><legend>Who paid?</legend><div className="chips">{v.members.map(m => <button type="button" key={m.id} className="chip" aria-pressed={by === m.id} onClick={() => setBy(m.id)}>{m.name}</button>)}</div></fieldset>
+    <fieldset><legend>Split between</legend><div className="chips">{v.members.map(m => { const on = among.includes(m.id); return <button type="button" key={m.id} className="chip" aria-pressed={on} onClick={() => setAmong(on ? among.filter(x => x !== m.id) : [...among, m.id])}>{on && <Check size={15} />}{m.name}</button> })}</div></fieldset>
+    <p className="soft">{ok ? `About ${rs(n / among.length)} each` : among.length ? ' ' : 'Pick at least one person'}</p><button className="btn" disabled={!ok}>Add cost</button></form></Sheet>
+}
+
+function People({ t, v }: { t: Trip; v: View }) {
+  const mine = whoAmI(t), boss = v.meta.owner === mine
+  const [name, setName] = useState(''), [msg, setMsg] = useState(''), [busy, setBusy] = useState(false), [del, setDel] = useState(false)
+  const link = `${location.origin}/#/join/${t.id}`
+  const send = async () => {
+    try { if (navigator.share) await navigator.share({ title: v.meta.name, text: `Join “${v.meta.name}” on Musafir`, url: link }); else { await navigator.clipboard.writeText(link); toast('Link copied') } } catch { /* closed the share menu */ }
+  }
+  const invite = async () => {
+    setBusy(true); const r = await share(t.id); setBusy(false)
+    setMsg(r === 'ok' ? '' : r === 'offline' ? 'Couldn’t reach the server. Check your connection and try again.' : 'Invite links need the group database, which isn’t connected to this site yet. Until then, add people by name and pass the phone to vote.')
+  }
+  const used = (id: string) => v.expenses.some(e => e.by === id || e.among.includes(id)) || v.payments.some(p => p.from === id || p.to === id)
+  return <><ul className="people">{v.members.map(m => <li key={m.id}><Avatar {...m} size={42} /><span><b>{m.name}{m.id === mine && ' (you)'}</b><br /><span className="soft">{m.id === v.meta.owner ? 'Organiser' : v.votes[m.id] ? 'Has voted' : 'Hasn’t voted yet'}</span></span>{boss && m.id !== mine && !used(m.id) && <button className="round plain" aria-label={'Remove ' + m.name} onClick={() => patch(t.id, { ['m:' + m.id]: null, ['v:' + m.id]: null })}><Trash2 size={18} /></button>}</li>)}</ul>
+    <form className="add" onSubmit={e => { e.preventDefault(); const x = name.trim(); if (!x) return; if (v.members.some(m => m.name.toLowerCase() === x.toLowerCase())) return toast(x + ' is already in this trip'); patch(t.id, { ['m:' + uid()]: { name: x, at: Date.now() } }); setName(''); toast(x + ' added') }}><input className="input" aria-label="Name" placeholder="Add someone by name" value={name} maxLength={24} onChange={e => setName(e.target.value)} /><button className="btn small">Add</button></form>
+    <section className="invite"><h2>Vote from everyone’s phone</h2>{t.shared ? <><p>Anyone with this link can join, vote and add costs.</p><p className="url">{link}</p><button className="btn" onClick={send}><Share2 size={19} /> Send invite link</button><button className="link" onClick={() => navigator.clipboard.writeText(link).then(() => toast('Link copied'), () => toast('Press and hold the link to copy it'))}><Copy size={16} /> Copy link</button></>
+      : <><p>Create a link to put this trip online, so each person can vote and add costs on their own phone.</p><button className="btn" disabled={busy} onClick={invite}>{busy ? 'Creating link…' : 'Create invite link'}</button></>}{msg && <p className="warn" role="alert">{msg}</p>}</section>
+    <button className="link danger" onClick={() => setDel(true)}><Trash2 size={17} /> Remove this trip</button>
+    {del && <Sheet title="Remove this trip?" onClose={() => setDel(false)}><p>{t.shared ? 'It disappears from this phone. Your group keeps it, and the invite link brings it back.' : 'Its votes, booking request and costs are deleted for good.'}</p><div className="stack"><button className="btn" onClick={() => { removeTrip(t.id); go('/trips', true) }}>Remove trip</button><button className="btn ghost" onClick={() => setDel(false)}>Keep it</button></div></Sheet>}</>
+}
+
+export function Join({ id }: { id: string }) {
+  const { me, trips } = useStore()
+  const [f, setF] = useState<Fields | null | undefined>(), [err, setErr] = useState(false), [n, setN] = useState(0)
+  const have = !!trips[id]
+  useEffect(() => { if (have) { go(`/trip/${id}/options`, true); return } setErr(false); peek(id).then(setF, () => setErr(true)) }, [id, have, n])
+  if (err) return <><Header title="Join a trip" /><main className="page"><Empty title="Couldn’t load the trip" text="Check your connection, then try again."><button className="btn" onClick={() => setN(n + 1)}>Try again</button></Empty></main></>
+  if (f === undefined) return <><Header title="Join a trip" /><main className="page"><p className="lead">Loading the trip…</p></main></>
+  if (f === null || !f.meta) return <><Header title="Join a trip" /><main className="page"><Empty title="This invite doesn’t work" text="The link may be cut off. Ask for it again."><a className="btn" href="#/">Explore trips</a></Empty></main></>
+  const v = view({ id, shared: true, pending: {}, fields: f }), same = v.members.filter(m => m.id !== v.meta.owner)
+  const twin = same.find(m => m.name.toLowerCase() === me!.name.toLowerCase())
+  const enter = (m: { id: string; name: string }, isNew: boolean) => { if (!get().trips[id]) join(id, f, m, isNew); toast('You’re in') }
+  return <><Header title={v.meta.name} sub={`${fmtDate(v.meta.start)} to ${fmtDate(v.meta.end)}`} /><main className="page"><p className="lead">{v.members.map(m => m.name).join(', ')} {v.members.length === 1 ? 'is' : 'are'} already on this trip.</p>{twin ? <div className="stack"><button className="btn" onClick={() => enter(twin, false)}>I’m the {twin.name} on the list</button><button className="btn ghost" onClick={() => enter(me!, true)}>I’m a different {me!.name}</button></div> : <button className="btn" onClick={() => enter(me!, true)}>Join as {me!.name}</button>}
+    {!twin && same.length > 0 && <><h2>Already on the list?</h2><p className="soft">Pick your name so you aren’t added twice.</p><div className="chips">{same.map(m => <button className="chip" key={m.id} onClick={() => enter(m, false)}>I’m {m.name}</button>)}</div></>}</main></>
+}
+=====FILE src/You.tsx
+import { useState } from 'react'
+import { ChevronRight, Store } from 'lucide-react'
+import { getAgency, getPkg } from './data'
+import { fmtDate, plural, rs, view, type Request } from './logic'
+import { patch, reset, set, useStore } from './store'
+import { Empty, go, Header, Sheet, toast } from './ui'
+
+export function You() {
+  const { me, trips } = useStore()
+  const [name, setName] = useState(me!.name), [sure, setSure] = useState(false)
+  const waiting = Object.values(trips).filter(t => view(t).request?.status === 'sent').length
+  return <><Header title={me!.name} sub={plural(Object.keys(trips).length, 'trip') + ' on this phone'} /><main className="page">
+    <form className="stack" onSubmit={e => { e.preventDefault(); if (!name.trim()) return; set(s => ({ me: { ...s.me!, name: name.trim() } })); toast('Name saved') }}><label>Your name<input className="input" value={name} maxLength={24} onChange={e => setName(e.target.value)} required /></label><button className="btn ghost" disabled={!name.trim() || name.trim() === me!.name}>Save name</button><p className="soft">New trips use this name.</p></form>
+    <a className="rowlink" href="#/desk"><Store size={26} /><span><strong>Agency desk</strong><small>{waiting ? plural(waiting, 'request') + ' waiting for an answer' : 'See booking requests the way an agency would'}</small></span><ChevronRight size={20} /></a>
+    <h2>About Musafir</h2><p>Musafir (مسافر) means traveller. It’s a semester project for planning and booking group trips. The agencies, prices, ratings and reviews are samples, and no payment is taken.</p>
+    <button className="link danger" onClick={() => setSure(true)}>Clear everything on this phone</button>
+    {sure && <Sheet title="Clear everything?" onClose={() => setSure(false)}><p>Your name and every trip on this phone will be deleted.</p><div className="stack"><button className="btn" onClick={() => { reset(); go('/', true) }}>Clear everything</button><button className="btn ghost" onClick={() => setSure(false)}>Keep my trips</button></div></Sheet>}</main></>
+}
+
+export function Desk() {
+  const { trips } = useStore()
+  const list = Object.values(trips).map(t => ({ t, v: view(t) })).filter(x => x.v.request).sort((a, b) => b.v.request!.at - a.v.request!.at)
+  const answer = (id: string, r: Request, status: 'confirmed' | 'declined') => { patch(id, { req: { ...r, status, decidedAt: Date.now() } }); toast(status === 'confirmed' ? 'Booking confirmed' : 'Booking declined') }
+  return <><Header back="/you" title="Agency desk" sub="Demo of what the travel agency sees" /><main className="page">{!list.length ? <Empty title="No booking requests" text="Send one from a trip’s Booking tab and it will show up here."><a className="btn" href="#/trips">Your trips</a></Empty>
+    : <ul className="desk">{list.map(({ t, v }) => { const r = v.request!, p = getPkg(r.pkg)!; return <li key={t.id}><p className="soft">For {getAgency(p.agency).name}</p><strong>{p.title}</strong><p>{v.members.find(m => m.id === v.meta.owner)?.name ?? 'A traveller'}, {plural(r.people, 'person')}, leaving {fmtDate(v.meta.start)}</p>{r.note && <p>Note: {r.note}</p>}<p className="price">{rs(p.price * r.people)}</p>
+      {r.status === 'sent' ? <div className="opt-act"><button className="btn small" onClick={() => answer(t.id, r, 'confirmed')}>Confirm booking</button><button className="btn small ghost" onClick={() => answer(t.id, r, 'declined')}>Decline</button></div> : <a className="state" href={`#/trip/${t.id}/booking`}>{r.status === 'confirmed' ? 'Confirmed' : 'Declined'}. Open the trip</a>}</li> })}</ul>}</main></>
+}
