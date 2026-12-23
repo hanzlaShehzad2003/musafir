@@ -1,0 +1,1110 @@
+name: Publish 3.1 (temporary)
+on:
+  push:
+    paths: [.github/workflows/publish.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          sed '1,/^#V31$/d' .github/workflows/publish.yml | sed 's/^#//' > /tmp/v31.txt
+          echo "1ceabb62ad28b52f712edc1c53bb16ed42625fb53bc5b345b2983ae471b47130  /tmp/v31.txt" | sha256sum -c
+          node -e 'const f=require("fs"),p=require("path");for(const b of f.readFileSync("/tmp/v31.txt","utf8").split(/^(?======(?:EDIT|FILE) )/m).filter(Boolean)){const l=b.replace(/\n$/,"").split("\n"),[,k,n]=l.shift().match(/^=====(\w+) (.*)$/);if(k=="FILE"){f.mkdirSync(p.dirname(n),{recursive:true});f.writeFileSync(n,l.join("\n")+"\n");continue}const o=f.readFileSync(n,"utf8").split("\n"),h=[];for(const x of l){const m=x.match(/^@@ (\d+),(\d+)$/);m?h.push({s:+m[1],c:+m[2],t:[]}):h.at(-1).t.push(x)}for(const {s,c,t} of h.reverse())o.splice(c?s-1:s,c,...t);f.writeFileSync(n,o.join("\n"))}'
+          npx -y prettier@3.6.2 --write src/*.ts src/*.tsx src/*.css api test scripts README.md
+          npm version 3.1.0 --no-git-tag-version
+          npm ci
+          npm run build
+          npm test
+          git config user.name "hanzlaShehzad2003"
+          git config user.email "hanzlaShehzad2003@users.noreply.github.com"
+          git add -A
+          git commit -m "Add live hotel prices, a price map and weather along the road"
+          git push
+#V31
+#=====EDIT README.md
+#@@ 13,0
+#- **Live hotel prices**: real hotels and room prices from Booking.com, Agoda, Expedia and others for your dates, in rupees, as a list and on a map
+#- **Weather along the road**: conditions at every stop right now, with warnings for snow, ice, fog and storms
+#@@ 46,21
+#| To change                                         | Edit                                                    |
+#| ------------------------------------------------- | ------------------------------------------------------- |
+#| Destinations, agencies, packages, prices, reviews | `src/data.ts`                                           |
+#| Colours                                           | The `:root` lines at the top of `src/style.css`         |
+#| Starting budget, dates and group size             | `defaultSearch` in `src/store.ts`                       |
+#| Budget slider limits                              | `Explore` in `src/Explore.tsx`                          |
+#| How packages are ranked                           | `fit` in `src/logic.ts`                                 |
+#| How costs are split and settled                   | `split` and `settle` in `src/logic.ts`                  |
+#| Sign up and log in                                | `src/Welcome.tsx`, `src/account.ts`, `api/account.js`   |
+#| Welcome screen text                               | `src/Welcome.tsx`                                       |
+#| Voting, booking and costs screens                 | `src/Trips.tsx`                                         |
+#| Profile and agency desk                           | `src/You.tsx`                                           |
+#| Photos and their credits                          | `src/photos.json`, then `npm run photos`                |
+#| Photo sizes, gallery                              | `src/Photo.tsx`                                         |
+#| Map                                               | `src/RouteMap.tsx`, `src/map.ts`                        |
+#| Roads and nearby places                           | Stops in `src/guide.ts`, then `npm run mapdata`         |
+#| AI assistant                                      | `api/assistant.js`, `src/Ask.tsx`, `src/assistant.ts`   |
+#| Live hotels, towns searched                       | `api/hotels.js`, `src/Hotels.tsx`, `src/hotelPrices.ts` |
+#| Weather along the road                            | `src/RoadWeather.tsx`, `roadAdvice` in `src/guide.ts`   |
+#| Currency, emergency numbers, calendar             | `src/Extras.tsx`                                        |
+#| Routes, weather and packing suggestions           | `src/guide.ts`                                          |
+#| Plan tab and trip sheet                           | `src/Plan.tsx`                                          |
+#| Demo trips                                        | `src/demo.ts`                                           |
+#@@ 77,0
+#  UI --> Hotels[api/hotels.js] --> Sites[Xotelo<br/>booking site prices]
+#@@ 111,1
+#Hotel names, ratings and prices come from Tripadvisor and booking sites through [Xotelo](https://xotelo.com), a free service that is not run by Tripadvisor. Weather data by [Open-Meteo](https://open-meteo.com/). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, drawn with [Leaflet](https://leafletjs.com). Terrain by [OpenTopoMap](https://opentopomap.org) (CC-BY-SA). Roads worked out by [OSRM](https://project-osrm.org). [Rates By Exchange Rate API](https://www.exchangerate-api.com).
+#=====EDIT scripts/catalog.mjs
+#@@ 1,1
+#// Writes what the API needs from the app's data: the packages the AI assistant may recommend, and the stops hotels are searched around.
+#@@ 4,0
+#const { guides } = await loadTs('./src/guide.ts')
+#const stops = Object.fromEntries(Object.entries(guides).map(([id, g]) => [id, g.stops]))
+#@@ 27,1
+#'// Made by scripts/catalog.mjs from src/data.ts and src/guide.ts. Change the data there, not here.\nexport default ' +
+#@@ 28,0
+#'\nexport const stops = ' +
+#JSON.stringify(stops) +
+#=====EDIT scripts/local-api.mjs
+#@@ 10,0
+#hotels: () => import('../api/hotels.js'),
+#=====EDIT src/App.tsx
+#@@ 6,0
+#import { HotelsPage } from './Hotels'
+#@@ 16,1
+#const [page, a, b, ...more] = useRoute()
+#@@ 32,0
+#else if (page === 'hotels') body = <HotelsPage key={[a, b, ...more].join()} at={[a, b, ...more]} />
+#=====EDIT src/Explore.tsx
+#@@ 34,0
+#import { Stays } from './Hotels'
+#import { RoadWeather } from './RoadWeather'
+#@@ 174,0
+#<a className="asklink" href="#/hotels">
+#<BedDouble size={24} />
+#<span>
+#<strong>Live hotel prices</strong>
+#Compare booking sites for your dates
+#</span>
+#<ChevronRight size={20} />
+#</a>
+#@@ 495,0
+#<RoadWeather dest={p.dest} />
+#<Stays dest={p.dest} start={q.start} nights={p.nights} people={q.people} />
+#=====EDIT src/Plan.tsx
+#@@ 2,12
+#import { Check, Plus, Printer, Trash2 } from 'lucide-react'
+#@@ 31,0
+#import { Stays } from './Hotels'
+#import { RoadWeather, skyIcons } from './RoadWeather'
+#@@ 35,8
+#@@ 71,0
+#<RoadWeather dest={p.dest} />
+#<Stays dest={p.dest} start={v.meta.start} nights={p.nights} people={v.meta.people} />
+#@@ 159,1
+#Now = skyIcons[kind]
+#@@ 175,1
+#I = skyIcons[k]
+#=====EDIT src/guide.ts
+#@@ 271,0
+#
+#export interface RoadStop {
+#name: string
+#temp: number
+#code: number
+#wind: number
+#/** Centimetres lying on the ground. */
+#snow: number
+#}
+#const roads = new Map<Stop[], Promise<RoadStop[]>>()
+#/** The weather at every stop at this moment. */
+#export function fetchRoad(stops: Stop[]): Promise<RoadStop[]> {
+#if (!roads.has(stops)) {
+#const all = (k: 'lat' | 'lon') => stops.map((x) => x[k]).join(',')
+#const url = `https://api.open-meteo.com/v1/forecast?latitude=${all('lat')}&longitude=${all('lon')}&current=temperature_2m,weather_code,wind_speed_10m,snow_depth&timezone=auto`
+#const job = fetch(url).then(async (r) => {
+#if (!r.ok) throw new Error('weather ' + r.status)
+#return ((await r.json()) as any[]).map(({ current: c }, i) => ({
+#name: stops[i].name,
+#temp: Math.round(c.temperature_2m),
+#code: c.weather_code,
+#wind: Math.round(c.wind_speed_10m),
+#snow: Math.round((c.snow_depth ?? 0) * 100),
+#}))
+#})
+#const forget = () => roads.delete(stops)
+#job.then(() => setTimeout(forget, 600000), forget)
+#roads.set(stops, job)
+#}
+#return roads.get(stops)!
+#}
+#/** Plain warnings for a driver, the most serious first. */
+#export function roadAdvice(at: RoadStop[]): string[] {
+#const names = (test: (x: RoadStop) => boolean) => {
+#const n = at.filter(test).map((x) => x.name)
+#return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0]
+#}
+#const storm = names((x) => sky(x.code) === 'storm'),
+#snow = names((x) => sky(x.code) === 'snow' || x.snow >= 3),
+#fog = names((x) => sky(x.code) === 'fog'),
+#wind = names((x) => x.wind >= 50),
+#ice = names((x) => x.temp <= 0 && x.snow < 3 && sky(x.code) !== 'snow')
+#return [
+#storm && `Storm at ${storm}. Wait for it to pass.`,
+#snow && `Snow at ${snow}. The road may be closed or need chains.`,
+#fog && `Fog at ${fog}. Drive slowly with low beams.`,
+#wind && `Strong wind at ${wind}.`,
+#ice && `Freezing at ${ice}. Watch for ice on the road.`,
+#].filter((x): x is string => !!x)
+#}
+#=====EDIT src/map.ts
+#@@ 5,0
+#import { shortPrice, type Hotel } from './hotelPrices'
+#@@ 103,0
+#
+#/** Hotels as price labels. Tapping one tells the page which hotel it is. */
+#export function drawHotels(box: HTMLElement, list: Hotel[], onPick: (id: string) => void) {
+#const map = L.map(box, {
+#scrollWheelZoom: false,
+#dragging: !matchMedia('(pointer: coarse)').matches,
+#zoomSnap: 0.5,
+#})
+#map.attributionControl.setPrefix(false)
+#L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: osm }).addTo(map)
+#map.fitBounds(L.latLngBounds(list.map((h) => L.latLng(h.lat, h.lon))), { padding: [56, 40], maxZoom: 14 })
+#const pins = new Map(
+#list.map((h) => {
+#const price = h.offers[0]?.price
+#const pin = L.marker([h.lat, h.lon], {
+#title: h.name,
+#icon: L.divIcon({
+#className: 'tag' + (price ? '' : ' none'),
+#html: price ? shortPrice(price) : '',
+#iconSize: price ? [62, 30] : [18, 18],
+#}),
+#riseOnHover: true,
+#zIndexOffset: price ? 100 : 0,
+#})
+#.on('click', () => onPick(h.id))
+#.addTo(map)
+#return [h.id, pin] as const
+#}),
+#)
+#// Labels are twice as wide as they are high, so distances are measured on a stretched map.
+#const apart = () => {
+#const at = list.map((h) => map.latLngToContainerPoint([h.lat, h.lon]))
+#spread(
+#at.map((p) => ({ x: p.x, y: p.y * 2 })),
+#66,
+#).forEach((p, i) => {
+#// A hotel that is in view keeps its whole label in view.
+#const { x: w, y: h } = map.getSize(),
+#seen = at[i].x >= 0 && at[i].x <= w && at[i].y >= 0 && at[i].y <= h,
+#x = seen ? Math.min(w - 34, Math.max(34, p.x)) : p.x,
+#y = seen ? Math.min(h - 34, Math.max(18, p.y / 2)) : p.y / 2
+#pins.get(list[i].id)!.setLatLng(map.containerPointToLatLng([x, y]))
+#})
+#}
+#apart()
+#map.on('zoomend', apart)
+#return {
+#remove: () => void setTimeout(() => map.remove(), 500),
+#pick(id: string) {
+#for (const [key, pin] of pins) {
+#pin.getElement()?.classList.toggle('on', key === id)
+#pin.setZIndexOffset(key === id ? 1000 : 100)
+#}
+#},
+#}
+#}
+#=====EDIT src/style.css
+#@@ 1918,0
+#/* live hotels, weather along the road */
+#.asklink + .asklink {
+#margin-top: 10px;
+#}
+#.search .field select {
+#width: 100%;
+#border: 0;
+#padding: 0;
+#background: none;
+#color: inherit;
+#font: inherit;
+#}
+#.hotels > li {
+#padding: 16px 0;
+#border-bottom: 1px solid var(--line);
+#}
+#.hotels .picked {
+#margin: 0 -20px;
+#padding-inline: 20px;
+#background: var(--mist);
+#}
+#.hotels h3 {
+#margin: 0 0 2px;
+#font: inherit;
+#font-size: 18px;
+#font-weight: 700;
+#line-height: 1.25;
+#overflow-wrap: anywhere;
+#}
+#.h-top {
+#display: flex;
+#justify-content: space-between;
+#gap: 14px;
+#}
+#.h-top > div {
+#min-width: 0;
+#}
+#.h-top .soft {
+#font-size: 15px;
+#}
+#.h-top > div > .soft {
+#display: block;
+#}
+#.h-top p {
+#flex: none;
+#max-width: 46%;
+#text-align: right;
+#}
+#.h-top small {
+#display: block;
+#color: var(--soft);
+#line-height: 1.3;
+#}
+#.h-total {
+#margin-top: 8px;
+#}
+#.h-foot {
+#display: flex;
+#justify-content: space-between;
+#align-items: flex-start;
+#gap: 16px;
+#}
+#.h-foot > a,
+#.h-foot summary {
+#min-height: 44px;
+#display: flex;
+#align-items: center;
+#gap: 5px;
+#font-weight: 650;
+#}
+#.h-foot summary {
+#color: var(--link);
+#cursor: pointer;
+#text-decoration: underline;
+#text-underline-offset: 3px;
+#}
+#.h-foot details {
+#flex: 1;
+#}
+#.h-foot:has([open]) {
+#flex-wrap: wrap;
+#}
+#.h-foot details[open] {
+#flex-basis: 100%;
+#}
+#.h-foot b {
+#white-space: nowrap;
+#}
+#.map-box + .hotels {
+#margin-top: 8px;
+#}
+#.h-foot li {
+#display: flex;
+#justify-content: space-between;
+#gap: 12px;
+#padding: 6px 0;
+#}
+#.waiting i {
+#display: block;
+#height: 18px;
+#width: 70%;
+#border-radius: 5px;
+#background: var(--mist);
+#}
+#.waiting i + i {
+#width: 40%;
+#margin-top: 10px;
+#}
+#.failed .link,
+#.failed p {
+#margin: 0;
+#}
+#.failed .link {
+#display: inline-flex;
+#align-items: center;
+#gap: 6px;
+#}
+#.map-box .tag {
+#display: grid;
+#place-items: center;
+#border-radius: 8px;
+#background: #fff;
+#color: #1d1f5a;
+#border: 2px solid #1d1f5a;
+#white-space: nowrap;
+#font:
+#700 14px/1 'Hanken Grotesk Variable',
+#sans-serif;
+#}
+#.map-box .tag.none {
+#border-radius: 50%;
+#background: #005a63;
+#border-color: #fff;
+#}
+#.map-box .tag.on {
+#background: #ffb21a;
+#}
+#.along li {
+#display: flex;
+#align-items: center;
+#gap: 14px;
+#padding: 10px 0;
+#border-bottom: 1px solid var(--line);
+#}
+#.along svg {
+#flex: none;
+#color: var(--link);
+#}
+#.along span {
+#flex: 1;
+#}
+#.along strong,
+#.along small {
+#display: block;
+#}
+#.along small {
+#color: var(--soft);
+#}
+#.along b {
+#font-size: 20px;
+#}
+#=====FILE api/hotels.js
+#// Live hotels for a destination: names and ratings from Tripadvisor, room prices from booking sites.
+#// Both come through the free Xotelo service, which needs no key. Answers are kept for 30 minutes.
+#import { stops } from './_catalog.js'
+#import { json } from './_db.js'
+#
+#const SOURCE = 'https://data.xotelo.com/api/'
+#// Tripadvisor's codes for the towns people sleep in on each trip.
+#const TOWNS = {
+#hunza: ['g7349278', 'g469409'],
+#skardu: ['g317119'],
+#fairy: ['g317116'],
+#swat: ['g15276370', 'g1652425', 'g7746392'],
+#naran: ['g1772449'],
+#neelum: ['g8639299', 'g12316019', 'g1137975'],
+#lahore: ['g295413'],
+#coast: ['g295414', 'g33031380'],
+#istanbul: ['g293974'],
+#baku: ['g293934'],
+#}
+#const DAY = 86400000
+#const MAX = 12
+#
+#async function read(path, ms) {
+#const r = await fetch(path, { signal: AbortSignal.timeout(ms), headers: { accept: 'application/json' } })
+#if (!r.ok) throw new Error('source ' + r.status)
+#return r.json()
+#}
+#const ask = async (path) => {
+#const j = await read(SOURCE + path, 12000)
+#if (j.error || !j.result) throw new Error('source ' + (j.error?.message || 'empty'))
+#return j.result
+#}
+#let dollar
+#async function rupeesPerDollar() {
+#if (dollar && Date.now() < dollar.until) return dollar.value
+#const value = (await read('https://open.er-api.com/v6/latest/USD', 6000)).rates.PKR
+#if (!(value > 0)) throw new Error('no rate')
+#dollar = { value, until: Date.now() + DAY / 4 }
+#return value
+#}
+#const kmBetween = (a, b) => {
+#const r = Math.PI / 180,
+#h =
+#Math.sin(((b.lat - a.lat) * r) / 2) ** 2 +
+#Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lon - a.lon) * r) / 2) ** 2
+#return 12742 * Math.asin(Math.sqrt(h))
+#}
+#/** Keeps real, nearby hotels and puts the ones that many people rated well first. */
+#export function choose(list, dest) {
+#const seen = new Set()
+#return list
+#.flatMap((h) => {
+#const lat = h?.geo?.latitude,
+#lon = h?.geo?.longitude
+#if (typeof h?.name !== 'string' || !/^g\d+-d\d+$/.test(h.key) || !Number.isFinite(lat + lon)) return []
+#const [near] = stops[dest]
+#.map((s) => ({ name: s.name, km: kmBetween({ lat, lon }, s) }))
+#.sort((a, b) => a.km - b.km)
+#if (near.km > 60) return []
+#const reviews = h.review_summary?.count || 0,
+#rating = reviews ? h.review_summary.rating : 0
+#return {
+#id: h.key,
+#name: h.name.slice(0, 80),
+#lat,
+#lon,
+#near: near.name,
+#km: Math.round(near.km * 10) / 10,
+#rating,
+#reviews,
+#breakfast: !!h.merchandising_labels?.includes('Breakfast included'),
+#url: /^https:\/\/www\.tripadvisor\.com\//.test(h.url) ? h.url : 'https://www.tripadvisor.com/',
+#// A 5.0 from one person should not beat a 4.7 from five hundred.
+#score: (rating * reviews + 3.6 * 8) / (reviews + 8),
+#}
+#})
+#.sort((a, b) => b.score - a.score)
+#.filter((h) => {
+#const name = h.name.toLowerCase()
+#return !seen.has(name) && seen.add(name)
+#})
+#.slice(0, MAX)
+#}
+#/** Prices for one room and one night, cheapest first. */
+#export const offers = (rates, perDollar) =>
+#(Array.isArray(rates) ? rates : [])
+#.filter((x) => typeof x?.name === 'string' && x.rate > 0)
+#.sort((a, b) => a.rate - b.rate)
+#.slice(0, 6)
+#.map((x) => ({
+#site: x.name === 'Official Hotel' ? 'Hotel’s own site' : x.name.slice(0, 40),
+#price: Math.round((x.rate * perDollar) / 10) * 10,
+#}))
+#
+#export async function GET(request) {
+#const q = new URL(request.url).searchParams
+#const dest = q.get('dest'),
+#from = q.get('from') || '',
+#to = q.get('to') || ''
+#const start = Date.parse(from),
+#nights = (Date.parse(to) - start) / DAY
+#const date = /^\d{4}-\d\d-\d\d$/
+#if (!Object.hasOwn(TOWNS, dest) || !date.test(from) || !date.test(to) || !(nights >= 1 && nights <= 30))
+#return json({ error: 'Choose a place and dates.' }, 400)
+#if (start < Date.now() - 2 * DAY || start > Date.now() + 400 * DAY)
+#return json({ error: 'Prices are only available from today up to a year ahead.' }, 400)
+#try {
+#const [perDollar, ...lists] = await Promise.all([
+#rupeesPerDollar(),
+#...TOWNS[dest].map((t) =>
+#ask(`list?location_key=${t}&limit=40&offset=0&sort=best_value`).then(
+#(x) => x.list,
+#() => null,
+#),
+#),
+#])
+#if (lists.every((x) => !x)) throw new Error('no hotel list')
+#const picked = choose(
+#lists.flatMap((x) => x || []),
+#dest,
+#)
+#let failed = 0
+#const hotels = await Promise.all(
+#picked.map(async ({ score, ...h }) => {
+#try {
+#const x = await ask(`rates?hotel_key=${h.id}&chk_in=${from}&chk_out=${to}&adults=2&rooms=1`)
+#return { ...h, offers: offers(x.rates, perDollar) }
+#} catch {
+#failed++
+#return { ...h, offers: [] }
+#}
+#}),
+#)
+#if (failed && failed === picked.length) throw new Error('no prices')
+#hotels.sort((a, b) => !!b.offers.length - !!a.offers.length)
+#return json({ hotels, checked: Date.now() }, 200, {
+#// A partly failed answer is tried again soon.
+#'cache-control': `public, max-age=0, s-maxage=${failed ? 60 : 1800}`,
+#})
+#} catch (e) {
+#console.error('hotels', e.message)
+#return json({ error: 'The booking sites didn’t answer. Try again in a minute.' }, 503)
+#}
+#}
+#=====FILE src/hotelPrices.ts
+#import type { SceneKind } from './data'
+#
+#export interface Hotel {
+#id: string
+#name: string
+#lat: number
+#lon: number
+#near: string
+#km: number
+#rating: number
+#reviews: number
+#breakfast: boolean
+#url: string
+#/** Rupees for one room and one night, cheapest first. */
+#offers: { site: string; price: number }[]
+#}
+#export interface Hotels {
+#hotels: Hotel[]
+#/** When the prices were read from the booking sites. */
+#checked: number
+#}
+#const kept = new Map<string, { at: number; job: Promise<Hotels> }>()
+#export function fetchHotels(dest: SceneKind, from: string, to: string): Promise<Hotels> {
+#const url = '/api/hotels?' + new URLSearchParams({ dest, from, to })
+#const old = kept.get(url)
+#if (old && Date.now() - old.at < 600000) return old.job
+#const job = fetch(url).then(async (r) => {
+#const j = await r.json().catch(() => ({}))
+#if (!r.ok) throw new Error(j.error || 'Hotels are not available right now.')
+#return j as Hotels
+#})
+#job.catch(() => kept.delete(url))
+#kept.set(url, { at: Date.now(), job })
+#return job
+#}
+#export type HotelSort = 'rated' | 'cheap'
+#/** The server already puts well rated hotels first. Hotels without a price always come last. */
+#export const sortHotels = (list: Hotel[], by: HotelSort) =>
+#by === 'rated'
+#? list
+#: [...list].sort((a, b) => (a.offers[0]?.price ?? Infinity) - (b.offers[0]?.price ?? Infinity))
+#/** Two people share a room. */
+#export const roomsFor = (people: number) => Math.max(1, Math.ceil(people / 2))
+#/** "26.5k" for a small label on the map. */
+#export const shortPrice = (n: number) =>
+#n >= 100000
+#? (n / 100000).toFixed(1).replace('.0', '') + ' lakh'
+#: n >= 1000
+#? (n / 1000).toFixed(n < 10000 ? 1 : 0).replace('.0', '') + 'k'
+#: String(n)
+#=====FILE src/Hotels.tsx
+#import { useEffect, useRef, useState } from 'react'
+#import { ChevronRight, ExternalLink, Map as MapIcon, RefreshCw } from 'lucide-react'
+#import { destinations, getDest, type SceneKind } from './data'
+#import { fetchHotels, roomsFor, sortHotels, type Hotel, type Hotels, type HotelSort } from './hotelPrices'
+#import { addDays, fmtDate, iso, nightsBetween, plural, rs } from './logic'
+#import { useStore } from './store'
+#import { Empty, Header, Rating, Stepper } from './ui'
+#
+#function useHotels(dest: SceneKind, from: string, nights: number, on = true) {
+#const [data, setData] = useState<Hotels | null>(null),
+#[error, setError] = useState(''),
+#[n, setN] = useState(0)
+#useEffect(() => {
+#if (!on) return
+#let live = true
+#setData(null)
+#setError('')
+#fetchHotels(dest, from, addDays(from, nights)).then(
+#(x) => live && setData(x),
+#(e) =>
+#live &&
+#setError(navigator.onLine ? e.message : 'You’re offline. Prices load when you’re back online.'),
+#)
+#return () => {
+#live = false
+#}
+#}, [dest, from, nights, on, n])
+#return { data, error, retry: () => setN(n + 1) }
+#}
+#const clock = (t: number) =>
+#new Date(t).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true })
+#
+#const Waiting = ({ rows }: { rows: number }) => (
+#<div role="status">
+#<p className="soft">Checking prices on the booking sites. This can take 10 seconds.</p>
+#<ul className="hotels waiting" aria-hidden>
+#{Array.from({ length: rows }, (_, i) => (
+#<li key={i}>
+#<i />
+#<i />
+#</li>
+#))}
+#</ul>
+#</div>
+#)
+#const Failed = ({ text, retry }: { text: string; retry: () => void }) => (
+#<div className="failed">
+#<p>{text}</p>
+#<button className="link" onClick={retry}>
+#<RefreshCw size={16} /> Try again
+#</button>
+#</div>
+#)
+#
+#function HotelRow({ h, nights, rooms, open }: { h: Hotel; nights: number; rooms: number; open?: boolean }) {
+#const best = h.offers[0]
+#return (
+#<li className={open ? 'picked' : undefined} id={'h-' + h.id}>
+#<div className="h-top">
+#<div>
+#<h3>{h.name}</h3>
+#{h.reviews > 0 ? (
+#<Rating n={h.rating} count={h.reviews} />
+#) : (
+#<span className="soft">No reviews yet</span>
+#)}
+#<span className="soft">
+#{h.km < 1 ? 'In' : `${Math.round(h.km)} km from`} {h.near}
+#{h.breakfast && ', breakfast included'}
+#</span>
+#</div>
+#{best && (
+#<p>
+#<b className="price">{rs(best.price)}</b>
+#<small>a night on {best.site}</small>
+#</p>
+#)}
+#</div>
+#{best ? (
+#<p className="h-total">
+#{rs(best.price * nights * rooms)} for {plural(nights, 'night')}, {plural(rooms, 'room')}
+#</p>
+#) : (
+#<p className="soft">No online price for these dates. Call the hotel or try other dates.</p>
+#)}
+#<div className="h-foot">
+#{h.offers.length > 1 ? (
+#<details>
+#<summary>Compare {h.offers.length} sites</summary>
+#<ul>
+#{h.offers.map((o, i) => (
+#<li key={o.site + i}>
+#<span>{o.site}</span>
+#<b>{rs(o.price)}</b>
+#</li>
+#))}
+#</ul>
+#</details>
+#) : (
+#<span />
+#)}
+#<a href={h.url} target="_blank" rel="noreferrer" aria-label={'See ' + h.name + ' on Tripadvisor'}>
+#Tripadvisor <ExternalLink size={14} />
+#</a>
+#</div>
+#</li>
+#)
+#}
+#const Source = ({ checked }: { checked: number }) => (
+#<p className="soft small">
+#Checked at {clock(checked)}. Real prices for one room for two people, before any extra taxes. They can
+#change, so confirm on the booking site. Data from Tripadvisor through{' '}
+#<a href="https://xotelo.com" target="_blank" rel="noreferrer">
+#Xotelo
+#</a>
+#.
+#</p>
+#)
+#
+#/** The best three hotels, for the package page and the trip plan. Loads when it scrolls into view. */
+#export function Stays({
+#dest,
+#start,
+#nights,
+#people,
+#}: {
+#dest: SceneKind
+#start: string
+#nights: number
+#people: number
+#}) {
+#const box = useRef<HTMLElement>(null),
+#[near, setNear] = useState(false)
+#useEffect(() => {
+#const o = new IntersectionObserver((x) => x.some((y) => y.isIntersecting) && setNear(true), {
+#rootMargin: '300px',
+#})
+#if (box.current) o.observe(box.current)
+#return () => o.disconnect()
+#}, [])
+#const past = start < iso(new Date())
+#const { data, error, retry } = useHotels(dest, start, nights, near && !past)
+#if (past) return null
+#const priced = data?.hotels.filter((h) => h.offers.length) ?? []
+#return (
+#<section ref={box}>
+#<h2>Live hotel prices</h2>
+#{error ? (
+#<Failed text={error} retry={retry} />
+#) : !data ? (
+#<Waiting rows={3} />
+#) : (
+#<>
+#{priced.length ? (
+#<ul className="hotels">
+#{priced.slice(0, 3).map((h) => (
+#<HotelRow key={h.id} h={h} nights={nights} rooms={roomsFor(people)} />
+#))}
+#</ul>
+#) : (
+#<p>
+#No hotel has an online price from {fmtDate(start)}. Many mountain hotels only take bookings by
+#phone.
+#</p>
+#)}
+#<a className="btn ghost gap" href={`#/hotels/${dest}/${start}/${nights}/${people}`}>
+#All hotels and map <ChevronRight size={18} />
+#</a>
+#<Source checked={data.checked} />
+#</>
+#)}
+#</section>
+#)
+#}
+#
+#function PriceMap({ list, picked, onPick }: { list: Hotel[]; picked: string; onPick: (id: string) => void }) {
+#const box = useRef<HTMLDivElement>(null),
+#map = useRef<{ remove: () => void; pick: (id: string) => void }>(null),
+#pick = useRef(onPick)
+#pick.current = onPick
+#useEffect(() => {
+#let live = true
+#import('./map').then(
+#(m) => {
+#if (live && box.current) map.current = m.drawHotels(box.current, list, (id) => pick.current(id))
+#},
+#() => {},
+#)
+#return () => {
+#live = false
+#map.current?.remove()
+#map.current = null
+#}
+#}, [list])
+#useEffect(() => map.current?.pick(picked), [picked])
+#return (
+#<div ref={box} className="map-box" role="application" aria-label="Map of the hotels and their prices" />
+#)
+#}
+#
+#export function HotelsPage({ at }: { at: string[] }) {
+#const { search: q } = useStore()
+#const today = iso(new Date())
+#const [dest, setDest] = useState(
+#() => (getDest(at[0]) ?? getDest(q.dest) ?? destinations.find((d) => d.id === 'lahore')!).id,
+#),
+#[from, setFrom] = useState(() => {
+#const d = /^\d{4}-\d\d-\d\d$/.test(at[1] ?? '') && !isNaN(Date.parse(at[1])) ? at[1] : q.start
+#return d < today ? today : d
+#}),
+#[nights, setNights] = useState(() =>
+#Math.min(14, Math.max(1, Math.round(+at[2]) || nightsBetween(q.start, q.end))),
+#),
+#[people, setPeople] = useState(() => Math.min(30, Math.max(1, Math.round(+at[3]) || q.people))),
+#[by, setBy] = useState<HotelSort>('rated'),
+#[onMap, setOnMap] = useState(true),
+#[picked, setPicked] = useState('')
+#const { data, error, retry } = useHotels(dest, from, nights)
+#const list = data ? sortHotels(data.hotels, by) : [],
+#rooms = roomsFor(people),
+#name = getDest(dest)!.name
+#const choose = (id: string) => {
+#setPicked(id)
+#document.getElementById('h-' + id)?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+#}
+#return (
+#<>
+#<Header back="/" title="Hotels" sub="Live prices from booking sites, in rupees" photo={dest}>
+#<div className="search">
+#<label className="field wide">
+#<span>
+#<small>Where</small>
+#<select aria-label="Where" value={dest} onChange={(e) => setDest(e.target.value as SceneKind)}>
+#{destinations.map((d) => (
+#<option key={d.id} value={d.id}>
+#{d.name}
+#</option>
+#))}
+#</select>
+#</span>
+#</label>
+#<label className="field">
+#<span>
+#<small>Check in</small>
+#<input
+#type="date"
+#value={from}
+#min={today}
+#max={addDays(today, 360)}
+#required
+#onChange={(e) =>
+#e.target.value >= today && e.target.value <= addDays(today, 360) && setFrom(e.target.value)
+#}
+#/>
+#</span>
+#</label>
+#<label className="field">
+#<span>
+#<small>Nights</small>
+#<select aria-label="Nights" value={nights} onChange={(e) => setNights(+e.target.value)}>
+#{Array.from({ length: 14 }, (_, i) => (
+#<option key={i} value={i + 1}>
+#{i + 1}
+#</option>
+#))}
+#</select>
+#</span>
+#</label>
+#<div className="field wide row">
+#<span>
+#Travellers <small>{plural(rooms, 'room')}</small>
+#</span>
+#<Stepper label="Travellers" value={people} min={1} max={30} onChange={setPeople} />
+#</div>
+#</div>
+#</Header>
+#<main className="page">
+#{error ? (
+#<Failed text={error} retry={retry} />
+#) : !data ? (
+#<Waiting rows={5} />
+#) : !list.length ? (
+#<Empty title="No hotels found" text={`No hotels are listed online near ${name} right now.`} />
+#) : (
+#<>
+#<div className="filters">
+#{(
+#[
+#['rated', 'Best rated'],
+#['cheap', 'Cheapest'],
+#] as const
+#).map(([k, label]) => (
+#<button key={k} className="chip" aria-pressed={by === k} onClick={() => setBy(k)}>
+#{label}
+#</button>
+#))}
+#<button className="chip" aria-pressed={onMap} onClick={() => setOnMap(!onMap)}>
+#<MapIcon size={17} /> Map
+#</button>
+#</div>
+#{onMap && <PriceMap list={data.hotels} picked={picked} onPick={choose} />}
+#<ul className="hotels">
+#{list.map((h) => (
+#<HotelRow key={h.id} h={h} nights={nights} rooms={rooms} open={h.id === picked} />
+#))}
+#</ul>
+#<Source checked={data.checked} />
+#</>
+#)}
+#</main>
+#</>
+#)
+#}
+#=====FILE src/RoadWeather.tsx
+#import { useEffect, useState } from 'react'
+#import {
+#AlertTriangle,
+#Check,
+#Cloud,
+#CloudFog,
+#CloudLightning,
+#CloudRain,
+#Snowflake,
+#Sun,
+#} from 'lucide-react'
+#import type { SceneKind } from './data'
+#import { fetchRoad, guides, roadAdvice, sky, skyName, type RoadStop } from './guide'
+#
+#export const skyIcons = {
+#clear: Sun,
+#cloud: Cloud,
+#fog: CloudFog,
+#rain: CloudRain,
+#snow: Snowflake,
+#storm: CloudLightning,
+#}
+#/** The weather at every stop at this moment, with a warning when a stretch looks difficult. */
+#export function RoadWeather({ dest }: { dest: SceneKind }) {
+#const { stops } = guides[dest]
+#const [at, setAt] = useState<RoadStop[] | null>(null),
+#[err, setErr] = useState(false),
+#[n, setN] = useState(0)
+#useEffect(() => {
+#let live = true
+#setErr(false)
+#fetchRoad(stops).then(
+#(x) => live && setAt(x),
+#() => live && setErr(true),
+#)
+#return () => {
+#live = false
+#}
+#}, [stops, n])
+#const warnings = at ? roadAdvice(at) : []
+#return (
+#<section>
+#<h2>Along the way right now</h2>
+#{err ? (
+#<p>
+#Couldn’t load the weather on the route.{' '}
+#<button className="link" onClick={() => setN(n + 1)}>
+#Try again
+#</button>
+#</p>
+#) : !at ? (
+#<p className="soft">Checking the weather at {stops.length} stops…</p>
+#) : (
+#<>
+#{warnings.length ? (
+#warnings.map((x) => (
+#<p className="warn" key={x}>
+#<AlertTriangle size={16} aria-hidden /> {x}
+#</p>
+#))
+#) : (
+#<p className="ok">
+#<Check size={16} aria-hidden /> No snow, storms, fog or strong wind at these stops.
+#</p>
+#)}
+#<ul className="along">
+#{at.map((x) => {
+#const k = sky(x.code),
+#I = skyIcons[k]
+#return (
+#<li key={x.name}>
+#<I size={22} aria-hidden />
+#<span>
+#<strong>{x.name}</strong>
+#<small>
+#{skyName[k]}, wind {x.wind} km/h
+#{x.snow > 0 && `, ${x.snow} cm of snow`}
+#</small>
+#</span>
+#<b>{x.temp}°</b>
+#</li>
+#)
+#})}
+#</ul>
+#<p className="soft small">
+#Weather only, not road closures. Ask locally before you drive. Data by{' '}
+#<a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
+#Open-Meteo
+#</a>
+#</p>
+#</>
+#)}
+#</section>
+#)
+#}
+#=====FILE test/hotelPrices.test.ts
+#import { afterEach, expect, test, vi } from 'vitest'
+#// @ts-ignore plain JavaScript modules
+#import { choose, GET, offers } from '../api/hotels.js'
+#import { roadAdvice } from '../src/guide'
+#import { roomsFor, shortPrice, sortHotels, type Hotel } from '../src/hotelPrices'
+#import { addDays, iso } from '../src/logic'
+#
+#const hotel = (
+#key: string,
+#name: string,
+#rating: number,
+#count: number,
+#latitude = 36.32,
+#longitude = 74.67,
+#) => ({
+#key,
+#name,
+#url: 'https://www.tripadvisor.com/' + key,
+#review_summary: { rating, count },
+#geo: { latitude, longitude },
+#merchandising_labels: ['Breakfast included'],
+#})
+#const from = addDays(iso(new Date()), 14)
+#const call = (q: string) => GET(new Request('https://app.test/api/hotels?' + q)) as Promise<Response>
+#afterEach(() => void vi.unstubAllGlobals())
+#/** Stands in for the three outside services. */
+#const net = (rates: (key: string) => unknown) =>
+#vi.stubGlobal('fetch', async (url: string) => {
+#const u = new URL(url)
+#if (u.host === 'open.er-api.com') return Response.json({ rates: { PKR: 280 } })
+#if (u.pathname.endsWith('/list'))
+#return Response.json({
+#error: null,
+#result: { list: [hotel('g1-d1', 'Serena', 4.7, 90), hotel('g1-d2', 'Small Inn', 4, 3)] },
+#})
+#return Response.json(rates(u.searchParams.get('hotel_key')!))
+#})
+#
+#test('hotels far away, repeated or without a place are left out', () => {
+#const got = choose(
+#[
+#hotel('g1-d1', 'One Review Lodge', 5, 1),
+#hotel('g1-d2', 'Serena', 4.7, 500),
+#hotel('g1-d3', 'serena', 0, 0),
+#hotel('g1-d4', 'Wrong Pin', 5, 80, 30.3, 69.3),
+#{ ...hotel('g1-d5', 'No Pin', 5, 80), geo: null },
+#],
+#'hunza',
+#)
+#expect(got.map((h: Hotel) => h.name)).toEqual(['Serena', 'One Review Lodge'])
+#expect(got[0]).toMatchObject({ near: 'Karimabad', breakfast: true })
+#})
+#test('prices become rupees, cheapest site first', () => {
+#const rates = [
+#{ name: 'Booking.com', rate: 104 },
+#{ name: 'Vio.com', rate: 97 },
+#{ name: 'Broken', rate: 0 },
+#]
+#expect(offers(rates, 280)).toEqual([
+#{ site: 'Vio.com', price: 27160 },
+#{ site: 'Booking.com', price: 29120 },
+#])
+#expect(offers(null, 280)).toEqual([])
+#})
+#test('the API joins hotels with prices and may be cached', async () => {
+#net((key) =>
+#key === 'g1-d1'
+#? { error: null, result: { rates: [] } }
+#: { error: null, result: { rates: [{ name: 'Agoda.com', rate: 50 }] } },
+#)
+#const r = await call(`dest=hunza&from=${from}&to=${addDays(from, 3)}`)
+#expect(r.status).toBe(200)
+#expect(r.headers.get('cache-control')).toContain('s-maxage=1800')
+#const { hotels } = await r.json()
+#// The better rated hotel has no price, so it moves below the one that does.
+#expect(hotels.map((h: Hotel) => [h.name, h.offers[0]?.price])).toEqual([
+#['Small Inn', 14000],
+#['Serena', undefined],
+#])
+#})
+#test('when no price can be read the API says so instead of guessing', async () => {
+#net(() => ({ error: { message: 'busy' }, result: null }))
+#vi.spyOn(console, 'error').mockImplementation(() => {})
+#const r = await call(`dest=hunza&from=${from}&to=${addDays(from, 1)}`)
+#expect(r.status).toBe(503)
+#expect(r.headers.get('cache-control')).toBe('no-store')
+#})
+#test('bad places and dates are refused', async () => {
+#for (const q of [
+#'',
+#`dest=mars&from=${from}&to=${addDays(from, 1)}`,
+#`dest=constructor&from=${from}&to=${addDays(from, 1)}`,
+#`dest=hunza&from=${from}&to=${from}`,
+#`dest=hunza&from=${from}&to=${addDays(from, 60)}`,
+#'dest=hunza&from=2020-01-01&to=2020-01-02',
+#'dest=hunza&from=x&to=y',
+#])
+#expect((await call(q)).status).toBe(400)
+#})
+#test('sorting, rooms and map labels', () => {
+#const h = (id: string, price?: number) =>
+#({ id, offers: price ? [{ site: 'a', price }] : [] }) as unknown as Hotel
+#expect(sortHotels([h('a', 900), h('b'), h('c', 500)], 'cheap').map((x) => x.id)).toEqual(['c', 'a', 'b'])
+#expect([1, 2, 3, 8].map(roomsFor)).toEqual([1, 1, 2, 4])
+#expect([850, 8900, 26540, 126000].map(shortPrice)).toEqual(['850', '8.9k', '27k', '1.3 lakh'])
+#})
+#test('road warnings name the stops', () => {
+#const at = (name: string, temp: number, code = 0, wind = 5, snow = 0) => ({ name, temp, code, wind, snow })
+#expect(roadAdvice([at('Mingora', 9), at('Kalam', 2)])).toEqual([])
+#expect(roadAdvice([at('Chilas', -1), at('Naran', -4, 73), at('Babusar Top', -12, 0, 60, 90)])).toEqual([
+#'Snow at Naran and Babusar Top. The road may be closed or need chains.',
+#'Strong wind at Babusar Top.',
+#'Freezing at Chilas. Watch for ice on the road.',
+#])
+#})
