@@ -1916,3 +1916,164 @@ td .price {
 .btn.whatsapp {
   background: #0b7a4b;
 }
+/* live hotels, weather along the road */
+.asklink + .asklink {
+  margin-top: 10px;
+}
+.search .field select {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.hotels > li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.hotels .picked {
+  margin: 0 -20px;
+  padding-inline: 20px;
+  background: var(--mist);
+}
+.hotels h3 {
+  margin: 0 0 2px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.h-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.h-top > div {
+  min-width: 0;
+}
+.h-top .soft {
+  font-size: 15px;
+}
+.h-top > div > .soft {
+  display: block;
+}
+.h-top p {
+  flex: none;
+  max-width: 46%;
+  text-align: right;
+}
+.h-top small {
+  display: block;
+  color: var(--soft);
+  line-height: 1.3;
+}
+.h-total {
+  margin-top: 8px;
+}
+.h-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.h-foot > a,
+.h-foot summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 650;
+}
+.h-foot summary {
+  color: var(--link);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.h-foot details {
+  flex: 1;
+}
+.h-foot:has([open]) {
+  flex-wrap: wrap;
+}
+.h-foot details[open] {
+  flex-basis: 100%;
+}
+.h-foot b {
+  white-space: nowrap;
+}
+.map-box + .hotels {
+  margin-top: 8px;
+}
+.h-foot li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+.waiting i {
+  display: block;
+  height: 18px;
+  width: 70%;
+  border-radius: 5px;
+  background: var(--mist);
+}
+.waiting i + i {
+  width: 40%;
+  margin-top: 10px;
+}
+.failed .link,
+.failed p {
+  margin: 0;
+}
+.failed .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.map-box .tag {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d1f5a;
+  border: 2px solid #1d1f5a;
+  white-space: nowrap;
+  font:
+    700 14px/1 'Hanken Grotesk Variable',
+    sans-serif;
+}
+.map-box .tag.none {
+  border-radius: 50%;
+  background: #005a63;
+  border-color: #fff;
+}
+.map-box .tag.on {
+  background: #ffb21a;
+}
+.along li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.along svg {
+  flex: none;
+  color: var(--link);
+}
+.along span {
+  flex: 1;
+}
+.along strong,
+.along small {
+  display: block;
+}
+.along small {
+  color: var(--soft);
+}
+.along b {
+  font-size: 20px;
+}

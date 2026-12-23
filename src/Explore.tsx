@@ -32,6 +32,8 @@ import {
   type Sort,
 } from './logic'
 import { Money } from './Extras'
+import { Stays } from './Hotels'
+import { RoadWeather } from './RoadWeather'
 import { RouteMap } from './RouteMap'
 import { Cover, Gallery } from './Photo'
 import { createTrip, get, patch, set, useStore, whoAmI } from './store'
@@ -169,6 +171,14 @@ export function Explore() {
           <span>
             <strong>Not sure where to go?</strong>
             Tell Musafir your budget and mood
+          </span>
+          <ChevronRight size={20} />
+        </a>
+        <a className="asklink" href="#/hotels">
+          <BedDouble size={24} />
+          <span>
+            <strong>Live hotel prices</strong>
+            Compare booking sites for your dates
           </span>
           <ChevronRight size={20} />
         </a>
@@ -493,6 +503,8 @@ export function PackagePage({ id }: { id: string }) {
         </ol>
         <h2>The route</h2>
         <RouteMap key={p.dest} dest={p.dest} />
+        <RoadWeather dest={p.dest} />
+        <Stays dest={p.dest} start={q.start} nights={p.nights} people={q.people} />
         <Money dest={p.dest} />
         <h2>What the price covers</h2>
         <ul className="covers">

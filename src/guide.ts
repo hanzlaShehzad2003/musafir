@@ -269,3 +269,53 @@ export const skyName = {
   snow: 'Snow',
   storm: 'Storm',
 }
+
+export interface RoadStop {
+  name: string
+  temp: number
+  code: number
+  wind: number
+  /** Centimetres lying on the ground. */
+  snow: number
+}
+const roads = new Map<Stop[], Promise<RoadStop[]>>()
+/** The weather at every stop at this moment. */
+export function fetchRoad(stops: Stop[]): Promise<RoadStop[]> {
+  if (!roads.has(stops)) {
+    const all = (k: 'lat' | 'lon') => stops.map((x) => x[k]).join(',')
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${all('lat')}&longitude=${all('lon')}&current=temperature_2m,weather_code,wind_speed_10m,snow_depth&timezone=auto`
+    const job = fetch(url).then(async (r) => {
+      if (!r.ok) throw new Error('weather ' + r.status)
+      return ((await r.json()) as any[]).map(({ current: c }, i) => ({
+        name: stops[i].name,
+        temp: Math.round(c.temperature_2m),
+        code: c.weather_code,
+        wind: Math.round(c.wind_speed_10m),
+        snow: Math.round((c.snow_depth ?? 0) * 100),
+      }))
+    })
+    const forget = () => roads.delete(stops)
+    job.then(() => setTimeout(forget, 600000), forget)
+    roads.set(stops, job)
+  }
+  return roads.get(stops)!
+}
+/** Plain warnings for a driver, the most serious first. */
+export function roadAdvice(at: RoadStop[]): string[] {
+  const names = (test: (x: RoadStop) => boolean) => {
+    const n = at.filter(test).map((x) => x.name)
+    return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0]
+  }
+  const storm = names((x) => sky(x.code) === 'storm'),
+    snow = names((x) => sky(x.code) === 'snow' || x.snow >= 3),
+    fog = names((x) => sky(x.code) === 'fog'),
+    wind = names((x) => x.wind >= 50),
+    ice = names((x) => x.temp <= 0 && x.snow < 3 && sky(x.code) !== 'snow')
+  return [
+    storm && `Storm at ${storm}. Wait for it to pass.`,
+    snow && `Snow at ${snow}. The road may be closed or need chains.`,
+    fog && `Fog at ${fog}. Drive slowly with low beams.`,
+    wind && `Strong wind at ${wind}.`,
+    ice && `Freezing at ${ice}. Watch for ice on the road.`,
+  ].filter((x): x is string => !!x)
+}

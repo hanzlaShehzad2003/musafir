@@ -1,16 +1,5 @@
 import { useEffect, useState } from 'react'
-import {
-  Check,
-  Cloud,
-  CloudFog,
-  CloudLightning,
-  CloudRain,
-  Plus,
-  Printer,
-  Snowflake,
-  Sun,
-  Trash2,
-} from 'lucide-react'
+import { Check, Plus, Printer, Trash2 } from 'lucide-react'
 import { getAgency, getDest, getPkg, itinerary, type Package } from './data'
 import { fetchWeather, guides, sky, skyName, type Stop, type Weather } from './guide'
 import {
@@ -29,17 +18,11 @@ import {
 } from './logic'
 import { patch, uid } from './store'
 import { AddToCalendar, Emergency, Money } from './Extras'
+import { Stays } from './Hotels'
+import { RoadWeather, skyIcons } from './RoadWeather'
 import { RouteMap } from './RouteMap'
 import { Avatar, Empty, Header, toast } from './ui'
 
-const icons = {
-  clear: Sun,
-  cloud: Cloud,
-  fog: CloudFog,
-  rain: CloudRain,
-  snow: Snowflake,
-  storm: CloudLightning,
-}
 const weekday = (s: string) => new Date(s + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short' })
 
 /** The package the plan is built on: the pick, or the one ahead in the vote. */
@@ -69,6 +52,8 @@ export function Plan({ t, v }: { t: Trip; v: View }) {
       <WeatherCard place={g.stops[g.weather]} start={v.meta.start} nights={p.nights} />
       <h2>The route</h2>
       <RouteMap key={p.dest} dest={p.dest} />
+      <RoadWeather dest={p.dest} />
+      <Stays dest={p.dest} start={v.meta.start} nights={p.nights} people={v.meta.people} />
       <h2>Day by day</h2>
       <Days p={p} start={v.meta.start} />
       <Packing t={t} v={v} p={p} />
@@ -156,7 +141,7 @@ function WeatherCard({ place, start, nights }: { place: Stop; start: string; nig
   const end = addDays(start, nights),
     days = w.days.filter((d) => d.date >= start && d.date <= end)
   const kind = sky(w.code),
-    Now = icons[kind]
+    Now = skyIcons[kind]
   return (
     <section className="weather">
       <div className="now">
@@ -172,7 +157,7 @@ function WeatherCard({ place, start, nights }: { place: Stop; start: string; nig
         <ul>
           {days.map((d) => {
             const k = sky(d.code),
-              I = icons[k]
+              I = skyIcons[k]
             return (
               <li key={d.date}>
                 <b>{weekday(d.date)}</b>

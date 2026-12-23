@@ -4,6 +4,7 @@ import { ArchDefs } from './Photo'
 import { useStore } from './store'
 import { Toaster, useRoute } from './ui'
 import { Compare, Explore, PackagePage, Results } from './Explore'
+import { HotelsPage } from './Hotels'
 import { Join, TripPage, Trips } from './Trips'
 import { TripSheet } from './Plan'
 import { view } from './logic'
@@ -13,7 +14,7 @@ import { Credits, Desk, You } from './You'
 
 export default function App() {
   const s = useStore()
-  const [page, a, b] = useRoute()
+  const [page, a, b, ...more] = useRoute()
   useEffect(() => {
     document.title = 'Musafir: plan and book group trips'
   }, [])
@@ -30,6 +31,7 @@ export default function App() {
   if (!s.me) body = <Welcome joining={page === 'join'} />
   else if (page === 'results') body = <Results />
   else if (page === 'package') body = <PackagePage id={a} />
+  else if (page === 'hotels') body = <HotelsPage key={[a, b, ...more].join()} at={[a, b, ...more]} />
   else if (page === 'compare') body = <Compare />
   else if (page === 'trips') body = <Trips />
   else if (page === 'trip') body = <TripPage key={a} id={a} tab={b || 'options'} />

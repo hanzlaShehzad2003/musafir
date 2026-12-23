@@ -11,6 +11,8 @@ Built as a semester project with React, TypeScript, Vite and a Vercel serverless
 - **Accounts**: sign up, log in, change password, delete account, with trips saved across devices, or use it as a guest
 - **AI trip assistant**: describe the trip in English, Urdu or Roman Urdu and get matching packages. It can only recommend packages that exist, and a built-in matcher answers when the AI is off
 - **Real maps**: the actual road with distance and driving time, terrain view, your location, and hospitals, hotels, food and fuel near each stop
+- **Live hotel prices**: real hotels and room prices from Booking.com, Agoda, Expedia and others for your dates, in rupees, as a list and on a map
+- **Weather along the road**: conditions at every stop right now, with warnings for snow, ice, fog and storms
 - **Travel tools**: live lira and manat rates, emergency numbers to tap, calendar export and WhatsApp invites
 - **Search and match score**: every package gets a score out of 100 for budget, dates, season, group size and rating, and shows how it was worked out
 - **Compare and save**: line up three packages side by side, or save them for later
@@ -43,27 +45,29 @@ npm run build   # production build in dist/
 
 ## Where to change things
 
-| To change                                         | Edit                                                  |
-| ------------------------------------------------- | ----------------------------------------------------- |
-| Destinations, agencies, packages, prices, reviews | `src/data.ts`                                         |
-| Colours                                           | The `:root` lines at the top of `src/style.css`       |
-| Starting budget, dates and group size             | `defaultSearch` in `src/store.ts`                     |
-| Budget slider limits                              | `Explore` in `src/Explore.tsx`                        |
-| How packages are ranked                           | `fit` in `src/logic.ts`                               |
-| How costs are split and settled                   | `split` and `settle` in `src/logic.ts`                |
-| Sign up and log in                                | `src/Welcome.tsx`, `src/account.ts`, `api/account.js` |
-| Welcome screen text                               | `src/Welcome.tsx`                                     |
-| Voting, booking and costs screens                 | `src/Trips.tsx`                                       |
-| Profile and agency desk                           | `src/You.tsx`                                         |
-| Photos and their credits                          | `src/photos.json`, then `npm run photos`              |
-| Photo sizes, gallery                              | `src/Photo.tsx`                                       |
-| Map                                               | `src/RouteMap.tsx`, `src/map.ts`                      |
-| Roads and nearby places                           | Stops in `src/guide.ts`, then `npm run mapdata`       |
-| AI assistant                                      | `api/assistant.js`, `src/Ask.tsx`, `src/assistant.ts` |
-| Currency, emergency numbers, calendar             | `src/Extras.tsx`                                      |
-| Routes, weather and packing suggestions           | `src/guide.ts`                                        |
-| Plan tab and trip sheet                           | `src/Plan.tsx`                                        |
-| Demo trips                                        | `src/demo.ts`                                         |
+| To change                                         | Edit                                                    |
+| ------------------------------------------------- | ------------------------------------------------------- |
+| Destinations, agencies, packages, prices, reviews | `src/data.ts`                                           |
+| Colours                                           | The `:root` lines at the top of `src/style.css`         |
+| Starting budget, dates and group size             | `defaultSearch` in `src/store.ts`                       |
+| Budget slider limits                              | `Explore` in `src/Explore.tsx`                          |
+| How packages are ranked                           | `fit` in `src/logic.ts`                                 |
+| How costs are split and settled                   | `split` and `settle` in `src/logic.ts`                  |
+| Sign up and log in                                | `src/Welcome.tsx`, `src/account.ts`, `api/account.js`   |
+| Welcome screen text                               | `src/Welcome.tsx`                                       |
+| Voting, booking and costs screens                 | `src/Trips.tsx`                                         |
+| Profile and agency desk                           | `src/You.tsx`                                           |
+| Photos and their credits                          | `src/photos.json`, then `npm run photos`                |
+| Photo sizes, gallery                              | `src/Photo.tsx`                                         |
+| Map                                               | `src/RouteMap.tsx`, `src/map.ts`                        |
+| Roads and nearby places                           | Stops in `src/guide.ts`, then `npm run mapdata`         |
+| AI assistant                                      | `api/assistant.js`, `src/Ask.tsx`, `src/assistant.ts`   |
+| Live hotels, towns searched                       | `api/hotels.js`, `src/Hotels.tsx`, `src/hotelPrices.ts` |
+| Weather along the road                            | `src/RoadWeather.tsx`, `roadAdvice` in `src/guide.ts`   |
+| Currency, emergency numbers, calendar             | `src/Extras.tsx`                                        |
+| Routes, weather and packing suggestions           | `src/guide.ts`                                          |
+| Plan tab and trip sheet                           | `src/Plan.tsx`                                          |
+| Demo trips                                        | `src/demo.ts`                                           |
 
 ## How it works
 
@@ -75,6 +79,7 @@ flowchart LR
   Store -- changed fields only --> API[api/trip.js, api/account.js<br/>Vercel functions]
   API --> Redis[(Upstash Redis)]
   UI --> AI[api/assistant.js] --> LLM[AI model]
+  UI --> Hotels[api/hotels.js] --> Sites[Xotelo<br/>booking site prices]
   UI --> Weather[Open-Meteo<br/>weather API]
 ```
 
@@ -108,4 +113,4 @@ Import the repository in [Vercel](https://vercel.com/new) and keep the default s
 
 Photos are from [Wikimedia Commons](https://commons.wikimedia.org), resized for the app. Each photographer, licence and source file is listed in [`src/photos.json`](src/photos.json) and in the app under **You > Photo credits**. They keep their Creative Commons licences.
 
-Weather data by [Open-Meteo](https://open-meteo.com/). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, drawn with [Leaflet](https://leafletjs.com). Terrain by [OpenTopoMap](https://opentopomap.org) (CC-BY-SA). Roads worked out by [OSRM](https://project-osrm.org). [Rates By Exchange Rate API](https://www.exchangerate-api.com).
+Hotel names, ratings and prices come from Tripadvisor and booking sites through [Xotelo](https://xotelo.com), a free service that is not run by Tripadvisor. Weather data by [Open-Meteo](https://open-meteo.com/). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, drawn with [Leaflet](https://leafletjs.com). Terrain by [OpenTopoMap](https://opentopomap.org) (CC-BY-SA). Roads worked out by [OSRM](https://project-osrm.org). [Rates By Exchange Rate API](https://www.exchangerate-api.com).

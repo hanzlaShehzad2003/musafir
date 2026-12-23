@@ -8,6 +8,7 @@ async function answer(req, res) {
   const functions = {
     trip: () => import('../api/trip.js'),
     account: () => import('../api/account.js'),
+    hotels: () => import('../api/hotels.js'),
     assistant: () => import('../api/assistant.js'),
   }
   const run = name && functions[name] && (await functions[name]())[req.method]
