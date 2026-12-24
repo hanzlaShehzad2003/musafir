@@ -1,5 +1,5 @@
-// Shared trips. Each trip is one Redis hash, so every vote, expense and person is written on its own.
-import { json, ready, redis, toObject } from './_db.js'
+// Shared trips. Each trip is one record, so every vote, expense and person is written on its own.
+import { json, ready, db, toObject } from './_db.js'
 
 const ID = /^[a-z0-9]{20}$/
 const FIELD = /^(meta|chosen|req|[mvxpk]:[a-z0-9]{1,24}|o:[a-z-]{1,60})$/
@@ -10,7 +10,7 @@ export async function GET(request) {
   const id = new URL(request.url).searchParams.get('id') || ''
   if (!ID.test(id)) return json({ error: 'Bad trip code' }, 400)
   try {
-    const [flat] = await redis([['HGETALL', 'trip:' + id]])
+    const [flat] = await db([['HGETALL', 'trip:' + id]])
     if (!flat?.length) return json({ error: 'No such trip' }, 404)
     const fields = Object.entries(toObject(flat)).map(([k, v]) => [k, JSON.parse(v)])
     return json({ fields: Object.fromEntries(fields) })
@@ -39,9 +39,9 @@ export async function POST(request) {
   const put = entries.filter(([, v]) => v !== null).flatMap(([k, v]) => [k, JSON.stringify(v)])
   const del = entries.filter(([, v]) => v === null).map(([k]) => k)
   try {
-    const [size] = await redis([['HLEN', key]])
+    const [size] = await db([['HLEN', key]])
     if (size + put.length / 2 > 1000) return json({ error: 'This trip is full' }, 409)
-    await redis([
+    await db([
       ...(put.length ? [['HSET', key, ...put]] : []),
       ...(del.length ? [['HDEL', key, ...del]] : []),
       ['EXPIRE', key, KEEP],

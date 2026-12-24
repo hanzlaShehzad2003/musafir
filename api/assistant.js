@@ -1,7 +1,7 @@
 // The AI trip assistant. Works with any service that speaks the OpenAI chat format; Groq is the default.
 // Settings: AI_API_KEY (needed), AI_BASE_URL and AI_MODEL (optional).
 import catalog from './_catalog.js'
-import { json, ready, redis } from './_db.js'
+import { json, ready, db } from './_db.js'
 
 const ids = new Set(catalog.packages.map((p) => p.id))
 const instructions = (
@@ -40,7 +40,7 @@ export async function POST(request) {
   try {
     if (ready()) {
       const who = 'ask:' + (request.headers.get('x-real-ip') || 'local')
-      const [count] = await redis([
+      const [count] = await db([
         ['INCR', who],
         ['EXPIRE', who, 3600, 'NX'],
       ])

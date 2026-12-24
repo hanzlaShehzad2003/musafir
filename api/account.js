@@ -2,7 +2,7 @@
 // Passwords are stored only as salted scrypt hashes. The browser holds a random session code in a cookie
 // that page scripts cannot read, and the database holds only a hash of that code.
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
-import { json, ready, redis, toObject } from './_db.js'
+import { json, ready, db, toObject } from './_db.js'
 
 const DAYS = 30
 const AGE = 60 * 60 * 24 * DAYS
@@ -39,24 +39,24 @@ const codeOf = (request) =>
 
 async function openSession(request, id, version, user) {
   const code = randomBytes(32).toString('hex')
-  await redis([['SET', 'session:' + sha(code), id + ':' + version, 'EX', AGE]])
+  await db([['SET', 'session:' + sha(code), id + ':' + version, 'EX', AGE]])
   return json({ user: { id, ...user } }, 200, { 'set-cookie': cookie(request, code, AGE) })
 }
 /** The logged-in user, or null. Changing the password raises `version`, which ends every older session. */
 async function current(request) {
   const code = codeOf(request)
   if (!code) return null
-  const [value] = await redis([['GET', 'session:' + sha(code)]])
+  const [value] = await db([['GET', 'session:' + sha(code)]])
   if (!value) return null
   const [id, version] = value.split(':')
-  const user = toObject((await redis([['HGETALL', 'user:' + id]]))[0])
+  const user = toObject((await db([['HGETALL', 'user:' + id]]))[0])
   return user.email && user.version === version ? { id, ...user } : null
 }
 /** Slows down password guessing: 10 tries per email and 40 per connection every 15 minutes. */
 async function tooMany(request, email) {
   const ip = request.headers.get('x-real-ip') || 'local'
   const keys = ['try:' + sha(email), 'try:' + sha('ip ' + ip)]
-  const [a, , b] = await redis(
+  const [a, , b] = await db(
     keys.flatMap((k) => [
       ['INCR', k],
       ['EXPIRE', k, 900, 'NX'],
@@ -77,7 +77,7 @@ export async function GET(request) {
   try {
     const me = await current(request)
     if (!me) return bad('Please log in again.', 401)
-    const [flat] = await redis([['HGETALL', 'data:' + me.id]])
+    const [flat] = await db([['HGETALL', 'data:' + me.id]])
     return json({ user: { id: me.id, name: me.name, email: me.email }, data: toObject(flat) })
   } catch {
     return bad('Couldn’t reach the server. Try again in a moment.', 503)
@@ -115,24 +115,24 @@ export async function POST(request) {
       if (await tooMany(request, email)) return bad('Too many tries. Wait 15 minutes, then try again.', 429)
       const id = newId(),
         hashed = await hash(password)
-      const [free] = await redis([['SET', 'email:' + email, id, 'NX']])
+      const [free] = await db([['SET', 'email:' + email, id, 'NX']])
       if (!free) return bad('This email already has an account. Log in instead.', 409)
-      await redis([['HSET', 'user:' + id, 'name', name, 'email', email, 'hash', hashed, 'version', '1']])
+      await db([['HSET', 'user:' + id, 'name', name, 'email', email, 'hash', hashed, 'version', '1']])
       return openSession(request, id, 1, { name, email })
     }
     if (action === 'login') {
       if (!email || typeof password !== 'string' || password.length > 200)
         return bad('Enter your email and password.')
       if (await tooMany(request, email)) return bad('Too many tries. Wait 15 minutes, then try again.', 429)
-      const [id] = await redis([['GET', 'email:' + email]])
-      const user = id ? toObject((await redis([['HGETALL', 'user:' + id]]))[0]) : {}
+      const [id] = await db([['GET', 'email:' + email]])
+      const user = id ? toObject((await db([['HGETALL', 'user:' + id]]))[0]) : {}
       if (!(await matches(password, user.hash))) return bad('Wrong email or password.', 401)
-      await redis([['DEL', 'try:' + sha(email)]])
+      await db([['DEL', 'try:' + sha(email)]])
       return openSession(request, id, user.version, { name: user.name, email })
     }
     if (action === 'logout') {
       const code = codeOf(request)
-      if (code) await redis([['DEL', 'session:' + sha(code)]])
+      if (code) await db([['DEL', 'session:' + sha(code)]])
       return json({ ok: true }, 200, { 'set-cookie': cookie(request, '', 0) })
     }
 
@@ -145,9 +145,9 @@ export async function POST(request) {
       const put = entries.filter(([, v]) => v !== null).flat()
       const del = entries.filter(([, v]) => v === null).map(([k]) => k)
       const key = 'data:' + me.id
-      const [size] = await redis([['HLEN', key]])
+      const [size] = await db([['HLEN', key]])
       if (size + put.length / 2 > 400) return bad('This account is full. Delete some old trips.', 409)
-      await redis([
+      await db([
         ...(put.length ? [['HSET', key, ...put]] : []),
         ...(del.length ? [['HDEL', key, ...del]] : []),
       ])
@@ -155,7 +155,7 @@ export async function POST(request) {
     }
     if (action === 'profile') {
       if (!name) return bad('Enter your name.')
-      await redis([['HSET', 'user:' + me.id, 'name', name]])
+      await db([['HSET', 'user:' + me.id, 'name', name]])
       return json({ user: { id: me.id, name, email: me.email } })
     }
     if (action === 'password' || action === 'delete') {
@@ -163,9 +163,9 @@ export async function POST(request) {
         return bad('Too many tries. Wait 15 minutes, then try again.', 429)
       if (typeof password !== 'string' || password.length > 200 || !(await matches(password, me.hash)))
         return bad('That isn’t your current password.', 403)
-      await redis([['DEL', 'try:' + sha(me.email)]])
+      await db([['DEL', 'try:' + sha(me.email)]])
       if (action === 'delete') {
-        await redis([
+        await db([
           ['DEL', 'data:' + me.id],
           ['DEL', 'user:' + me.id],
           ['DEL', 'email:' + me.email],
@@ -176,7 +176,7 @@ export async function POST(request) {
       const problem = passwordProblem(body.next)
       if (problem) return bad(problem)
       const version = String(+me.version + 1)
-      await redis([['HSET', 'user:' + me.id, 'hash', await hash(body.next), 'version', version]])
+      await db([['HSET', 'user:' + me.id, 'hash', await hash(body.next), 'version', version]])
       return openSession(request, me.id, version, { name: me.name, email: me.email })
     }
     return bad('Bad request')

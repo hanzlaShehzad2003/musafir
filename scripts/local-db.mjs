@@ -1,4 +1,4 @@
-// A small stand-in for Redis so accounts and invite links work on your own computer.
+// A small stand-in for the online database so accounts and invite links work on your own computer.
 // Everything is kept in .data/db.json, which Git ignores. Delete that file to start again.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 

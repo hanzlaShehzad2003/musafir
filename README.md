@@ -77,7 +77,7 @@ flowchart LR
   UI --> Store[store.ts]
   Store --> Local[(Browser storage)]
   Store -- changed fields only --> API[api/trip.js, api/account.js<br/>Vercel functions]
-  API --> Redis[(Upstash Redis)]
+  API --> DB[(Neon Postgres)]
   UI --> AI[api/assistant.js] --> LLM[AI model]
   UI --> Hotels[api/hotels.js] --> Sites[Xotelo<br/>booking site prices]
   UI --> Weather[Open-Meteo<br/>weather API]
@@ -85,7 +85,7 @@ flowchart LR
 
 Trips are saved in the browser. A trip is a flat list of fields (`v:<person>` for a vote, `x:<id>` for a cost), so two people changing different things at the same moment never overwrite each other. Changes made offline are kept and sent later.
 
-When a trip is shared, `api/trip.js` stores it in Redis. Anyone who has the invite link can edit that trip. Shared trips are deleted after 180 days without a change.
+When a trip is shared, `api/trip.js` stores it in the database. Anyone who has the invite link can edit that trip. Shared trips are deleted after 180 days without a change.
 
 ### Accounts and security
 
@@ -107,7 +107,7 @@ The key stays on the server and never reaches the browser. Any service with an O
 
 ## Deploy
 
-Import the repository in [Vercel](https://vercel.com/new) and keep the default settings. For accounts and invite links, open the project's **Storage** tab, add **Upstash for Redis**, connect it and redeploy. Without it people can still use the app as guests on one phone.
+Import the repository in [Vercel](https://vercel.com/new) and keep the default settings. For accounts and invite links, open the project's **Storage** tab, add **Neon**, connect it and redeploy. Without it people can still use the app as guests on one phone.
 
 ## Credits
 
